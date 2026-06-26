@@ -33,11 +33,13 @@ struct ContentView: View {
             Group {
                 if router.location() != nil {
                     List(searcher.places) { place in
-                        PlaceRow(item: place.item)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                selectedPlace = place
-                            }
+                        if router.crowDistanceDouble(item: place.item) <= (router.searchRange * 1000.0) {
+                            PlaceRow(item: place.item)
+                                .contentShape(Rectangle())
+                                .onTapGesture {
+                                    selectedPlace = place
+                                }
+                        }
                     }
                 }
             }
@@ -53,9 +55,16 @@ struct ContentView: View {
                     }
                     .tint(.accentColor)
                 }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        selectedPlace = Place()
+                    } label: {
+                        Image(systemName: "map")
+                    }
+                }
             }
             .navigationTitle("SEARCHED_PLACES")
-            .searchable(text: $query, prompt: "Search for a place")
+            .searchable(text: $query, placement: .toolbarPrincipal,prompt: "Search for a place")
             .onSubmit(of: .search) {
                 let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard
@@ -132,16 +141,9 @@ struct PlaceRow: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(item.name ?? "Unknown place").font(.headline)
             Text(item.address?.shortAddress ?? "")
-            Text(crowDistance())
+            Text(router.crowDistance(item: item))
         }
         .padding(5)
     }
 
-    func crowDistance() -> String {
-        if let userPos = router.location() {
-            let dist = userPos.distance(from: item.location)
-            return RouteManager.asString(dist)
-        }
-        return ""
-    }
 }

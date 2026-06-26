@@ -22,7 +22,7 @@ final class RouteManager {
     var routeBearing: CLLocationDegrees = .zero
     var remainingDistance: Double = 0
     
-    var searchRange: Double = 20.0
+    var searchRange: Double = 100.0
 
     
     init() { }
@@ -158,4 +158,20 @@ final class RouteManager {
             return String(format: "%.1f km ", dist / 1_000)
         }
     }
+    
+    func crowDistance(item: MKMapItem ) -> String {
+        if let userPos = location() {
+            let dist = userPos.distance(from: item.location)
+            return RouteManager.asString(dist)
+        }
+        return ""
+    }
+    
+    func crowDistanceDouble(item: MKMapItem ) -> Double {
+        if let userPos = location() {
+            return userPos.distance(from: item.location)
+        }
+        return 0.0
+    }
+    
 }
