@@ -22,10 +22,23 @@ final class RouteManager {
     var routeBearing: CLLocationDegrees = .zero
     var remainingDistance: Double = 0
     
-    var searchRange: Double = 100.0
+    var searchRange: Double = 100.0  // km
 
     
-    init() { }
+    init() {
+        retrieveSettings()
+    }
+    
+    public func storeSettings() {
+        UserDefaults.standard.set(searchRange, forKey: "searchRange")
+    }
+    
+    public func retrieveSettings() {
+        searchRange = UserDefaults.standard.double(forKey: "searchRange")
+        if searchRange <= 0.0 {
+            searchRange = 100.0
+        }
+    }
     
     // convenience
     func location() -> CLLocation? {
