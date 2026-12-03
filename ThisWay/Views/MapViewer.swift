@@ -41,6 +41,8 @@ struct MapViewer: View {
     }
     
     var body: some View {
+        @Bindable var router = router
+        
         ZStack(alignment: .topLeading) {
             AppBackground().ignoresSafeArea()
             
@@ -104,6 +106,20 @@ struct MapViewer: View {
                     .tint(.green)
                 }
             }
+            ToolbarItem(placement: .bottomBar) {
+                Picker("", selection: $router.transportMode) {
+                    Image(systemName: "figure.walk")
+                        .tag(MKDirectionsTransportType.walking.rawValue)
+
+                    Image(systemName: "car")
+                        .tag(MKDirectionsTransportType.automobile.rawValue)
+
+                    Image(systemName: "bicycle")
+                        .tag(MKDirectionsTransportType.cycling.rawValue)
+                }
+                .pickerStyle(.segmented)
+                .frame(width: 200)
+            }
             ToolbarItem(placement: .automatic) {
                 Button {
                     speechOn.toggle()
@@ -130,6 +146,9 @@ struct MapViewer: View {
         .onChange(of: router.routeBearing) {
             updateCameraHeading()
         }
+        .onChange(of: router.transportMode) {
+            doRoutePlanning()
+        }
         .onChange(of: router.locator.headingDegrees) {
             guard let last = lastNavHeading else {
                 lastNavHeading = router.locator.headingDegrees
@@ -148,20 +167,24 @@ struct MapViewer: View {
             handleVoiceNavigation(userPos)
         }
         .task {
-            if place.isEmptyPlace {
-                router.reset()
-            } else {
-                router.tgtLocation = place.location
-                router.getRoute()
-                updateCameraHeading()
-            }
-            if let userLocation = router.location() {
-                cameraPosition = .camera(
-                    MapCamera(
-                        centerCoordinate: userLocation.coordinate,
-                        distance: 5000, heading: 0, pitch: 0)
-                )
-            }
+            doRoutePlanning()
+        }
+    }
+    
+    private func doRoutePlanning() {
+        if place.isEmptyPlace {
+            router.reset()
+        } else {
+            router.tgtLocation = place.location
+            router.getRoute()
+            updateCameraHeading()
+        }
+        if let userLocation = router.location() {
+            cameraPosition = .camera(
+                MapCamera(
+                    centerCoordinate: userLocation.coordinate,
+                    distance: 5000, heading: 0, pitch: 0)
+            )
         }
     }
     

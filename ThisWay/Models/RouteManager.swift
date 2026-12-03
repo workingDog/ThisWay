@@ -23,7 +23,7 @@ final class RouteManager {
     var remainingDistance: Double = 0.0
     
     var searchRange: Double = 100.0  // km
-
+    var transportMode: UInt = MKDirectionsTransportType.walking.rawValue
     
     init() {
         retrieveSettings()
@@ -84,7 +84,7 @@ final class RouteManager {
             let request = MKDirections.Request()
             request.source = source
             request.destination = destination
-            request.transportType = .walking
+            request.transportType = MKDirectionsTransportType(rawValue: transportMode)
             request.requestsAlternateRoutes = false
             
             let directions = MKDirections(request: request)
