@@ -149,27 +149,37 @@ final class RouteManager {
         guard let location = locator.location else { return }
 
         let polyline = route.polyline
-        let points = polyline.points()
+        let pointCount = polyline.pointCount
 
+        guard pointCount > 0 else {
+            remainingDistance = 0
+            return
+        }
+
+        let points = polyline.points()
         let index = closestPolylineIndex(to: location.coordinate, in: polyline)
 
-        var remaining = 0.0
+        guard (0..<pointCount).contains(index) else {
+            remainingDistance = 0
+            return
+        }
 
-        // Distance from user to next route point
-        remaining += location.distance(
+        var remaining = location.distance(
             from: CLLocation(
                 latitude: points[index].coordinate.latitude,
                 longitude: points[index].coordinate.longitude
             )
         )
 
-        // Remaining polyline length
-        for i in index..<(polyline.pointCount - 1) {
-            remaining += points[i].distance(to: points[i + 1])
+        if index < pointCount - 1 {
+            for i in index..<(pointCount - 1) {
+                remaining += points[i].distance(to: points[i + 1])
+            }
         }
-        
+
         remainingDistance = remaining
     }
+
     
     static func asString(_ dist: Double) -> String {
         if dist < 1_000 {
