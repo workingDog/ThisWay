@@ -20,13 +20,20 @@ final class RouteManager {
     
     var route = MKRoute()
     var routeBearing: CLLocationDegrees = .zero
-    var remainingDistance: Double = 0
+    var remainingDistance: Double = 0.0
     
     var searchRange: Double = 100.0  // km
 
     
     init() {
         retrieveSettings()
+    }
+    
+    public func reset() {
+        tgtLocation = nil
+        route = MKRoute()
+        routeBearing = .zero
+        remainingDistance = 0.0
     }
     
     public func storeSettings() {
@@ -172,17 +179,17 @@ final class RouteManager {
         }
     }
     
-    func crowDistance(item: MKMapItem ) -> String {
+    func crowDistance(place: PlaceModel) -> String {
         if let userPos = location() {
-            let dist = userPos.distance(from: item.location)
+            let dist = userPos.distance(from: place.location)
             return RouteManager.asString(dist)
         }
         return ""
     }
     
-    func crowDistanceDouble(item: MKMapItem ) -> Double {
+    func crowDistanceDouble(place: PlaceModel) -> Double {
         if let userPos = location() {
-            return userPos.distance(from: item.location)
+            return userPos.distance(from: place.location)
         }
         return 0.0
     }

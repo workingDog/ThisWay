@@ -15,7 +15,6 @@ struct SettingsView: View {
 
     var body: some View {
         VStack {
-            
             Menu {
                 ForEach([5, 10, 20, 30, 40, 50, 60, 70 ,80, 90, 100].reversed(), id: \.self) { km in
                     Button {

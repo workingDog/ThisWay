@@ -5,84 +5,114 @@
 //  Created by Ringo Wathelet on 2026/02/06.
 //
 import SwiftUI
+import SwiftData
 import CoreLocation
 import MapKit
 
 
+enum NavDestination: Hashable {
+    case places
+    case favorites
+    case map(place: PlaceModel)
+    case settings
+}
 
 struct ContentView: View {
-    let language = Locale.preferredLanguages.first ?? "en"
+    @Environment(\.modelContext) private var modelContext
     
     @State private var router = RouteManager()
     @State private var searcher: SearchManager
-    
-    @State private var query = ""
-    @State private var selectedPlace: Place?
-    @State private var showSettings = false
-    
+    @State private var query = "Ginza"
     @State private var searchTask: Task<Void, Never>?
+    @State private var path: [NavDestination] = []
     
     init() {
         let router = RouteManager()
         _router = State(initialValue: router)
         _searcher = State(initialValue: SearchManager(router: router))
     }
-
+    
     var body: some View {
-        NavigationStack {
-            Group {
-                if router.location() != nil {
-                    List(searcher.places) { place in
-                        if router.crowDistanceDouble(item: place.item) <= (router.searchRange * 1000.0) {
-                            PlaceRow(item: place.item)
-                                .contentShape(Rectangle())
-                                .onTapGesture {
-                                    selectedPlace = place
-                                }
+        NavigationStack(path: $path) {
+            ZStack(alignment: .topLeading) {
+                AppBackground().ignoresSafeArea()
+                
+                Group {
+                    if router.location() != nil {
+                        List(searcher.places) { place in
+                            if router.crowDistanceDouble(place: place) <= (router.searchRange * searcher.maxRange) {
+                                PlaceRow(place: place)
+                                    .onTapGesture {
+                                        path.append(.map(place: place))
+                                    }
+                                    .background {
+                                        RoundedRectangle(cornerRadius: 14)
+                                            .fill(Color.blue.opacity(0.12))
+                                            .overlay {
+                                                RoundedRectangle(cornerRadius: 14)
+                                                    .stroke(Color.blue.opacity(0.4), lineWidth: 1)
+                                            }
+                                    }
+                                    .listRowInsets(EdgeInsets(top: 2.5, leading: 5, bottom: 2.5, trailing: 5))
+                                    .listRowSpacing(5)
+                                    .listRowBackground(Color.clear)
+                                    .listRowSeparator(.hidden)
+                            }
+                        }
+                        .listStyle(.plain)
+                        .scrollContentBackground(.hidden)
+                        .searchable(text: $query,
+                                    placement: .navigationBarDrawer(displayMode: .always),
+                                    prompt: "Search for a place")
+                    }
+                }
+                .navigationDestination(for: NavDestination.self) { destination in
+                    switch destination {
+                        case .map(let place): MapViewer(place: place, path: $path)
+                        case .favorites: FavoritesView(path: $path)
+                        case .places: Text("places")
+                        case .settings: SettingsView()
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .bottomBar) {
+                        Button {
+                            path.append(.favorites)
+                        } label: {
+                            Image(systemName: "heart.fill").font(.title2)
+                        }
+                        .tint(.green)
+                    }
+                    ToolbarItem(placement: .bottomBar) {
+                        Button {
+                            path.append(.map(place: PlaceModel()))
+                        } label: {
+                            Image(systemName: "map")
                         }
                     }
-                }
-            }
-            .navigationDestination(item: $selectedPlace) { place in
-                DirectionView(place: place)
-            }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gear")
-                    }
-                    .tint(.accentColor)
-                }
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        selectedPlace = Place()
-                    } label: {
-                        Image(systemName: "map")
+                    ToolbarItem(placement: .bottomBar) {
+                        Button {
+                            path.append(.settings)
+                        } label: {
+                            Image(systemName: "gear")
+                        }
+                        .tint(.primary)
                     }
                 }
-            }
-            .navigationTitle("SEARCHED_PLACES")
-            .searchable(text: $query, placement: .toolbarPrincipal,prompt: "Search for a place")
-            .onSubmit(of: .search) {
-                let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard
-                    trimmed.count >= 3,
-                    let location = router.location()
-                else {
-                    searcher.places = []
-                    return
-                }
-                Task {
-                    await searcher.update(query: trimmed, near: location)
+                .navigationTitle("SEARCHED_PLACES")
+                .onSubmit(of: .search) {
+                    let trimmed = query.trim()
+                    guard
+                        trimmed.count >= 3,
+                        let location = router.location() else {
+                        searcher.places = []
+                        return
+                    }
+                    Task {
+                        await searcher.update(query: trimmed, near: location)
+                    }
                 }
             }
-        }
-        .sheet(isPresented: $showSettings) {
-            SettingsView()
-                .environment(router)
-                .presentationDetents([.medium])
         }
         .environment(router)
         .task {
@@ -93,18 +123,17 @@ struct ContentView: View {
             searchTask?.cancel()
             
             searchTask = Task {
-                let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                let trimmed = query.trim()
                 
                 guard trimmed.count >= 3,
-                      let location = router.location()
-                else {
+                      let location = router.location() else {
                     await MainActor.run {
                         searcher.places = []
                     }
                     return
                 }
                 
-                // ⏱ debounce (wait for user to pause typing)
+                // debounce (wait for user to pause typing)
                 try? await Task.sleep(for: .milliseconds(500))
                 
                 // if user typed again → this task is obsolete
@@ -113,37 +142,5 @@ struct ContentView: View {
                 await searcher.update(query: trimmed, near: location)
             }
         }
-        
-        // too many requests to the API
-//        .task(id: query) {
-//            let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-//            guard
-//                trimmed.count >= 3,
-//                let location = router.location()
-//            else {
-//                searcher.places = []
-//                return
-//            }
-//            print("---> query: \(trimmed)")
-//            try? await Task.sleep(for: .milliseconds(300))
-//            searcher.update(query: trimmed, near: location)
-//        }
-        
     }
-}
-
-struct PlaceRow: View {
-    @Environment(RouteManager.self) var router
-    
-    let item: MKMapItem
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(item.name ?? "Unknown place").font(.headline)
-            Text(item.address?.shortAddress ?? "")
-            Text(router.crowDistance(item: item))
-        }
-        .padding(5)
-    }
-
 }

@@ -13,7 +13,8 @@ import Foundation
 @Observable
 final class SearchManager {
     
-    var places: [Place] = []
+    var maxRange = 5000.0
+    var places: [PlaceModel] = []
     
     private let completer = MKLocalSearchCompleter()
     private var queryID: Int = 0
@@ -35,68 +36,10 @@ final class SearchManager {
         let search = MKLocalSearch(request: request)
         do {
             let response = try await search.start()
-            self.places = response.mapItems.map { Place(item: $0) }
+            self.places = response.mapItems.map { PlaceModel(item: $0) }
         } catch {
             print("Search error:", error)
             self.places = []
         }
     }
 }
-
-/*
-@Observable
-final class SearchManager2: NSObject, MKLocalSearchCompleterDelegate {
-    
-    var places: [Place] = []
-    
-    private let completer = MKLocalSearchCompleter()
-    private var queryID: Int = 0
-    
-    override init() {
-        super.init()
-        completer.delegate = self
-        completer.resultTypes = [.address, .pointOfInterest]
-    }
-    
-    func update(query: String, near location: CLLocation) {
-        completer.region = MKCoordinateRegion(
-            center: location.coordinate,
-            latitudinalMeters: 40_000,
-            longitudinalMeters: 40_000
-        )
-        completer.queryFragment = query
-    }
-    
-    private func resolveCompletions(_ completions: [MKLocalSearchCompletion], for queryID: Int) {
-        Task {
-            var resolved: [Place] = []
-            for completion in completions.prefix(10) {
-                // If a newer query started, silently stop
-                guard queryID == self.queryID else { return }
-                do {
-                    let request = MKLocalSearch.Request(completion: completion)
-                    let response = try await MKLocalSearch(request: request).start()
-                    resolved.append(
-                        contentsOf: response.mapItems.map { Place(item: $0) }
-                    )
-                } catch {
-                    continue
-                }
-            }
-            // Final guard before publishing
-            guard queryID == self.queryID else { return }
-            places = resolved
-        }
-    }
-    
-    func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
-        let currentQueryID = queryID
-        resolveCompletions(completer.results, for: currentQueryID)
-    }
-    
-    func completer(_ completer: MKLocalSearchCompleter, didFailWithError error: Error) {
-        places = []
-    }
-    
-}
-*/
