@@ -25,8 +25,8 @@ For Mac, iPad and iPhone, iOS-27+
 
 
 <p float="left">
-  <img src="Pictures/picture1.png" width="200" height="400" />
-  <img src="Pictures/picture1b.png" width="200" height="400" />
-  <img src="Pictures/picture2.png" width="200" height="400" /> 
+  <img src="Pictures/s1.png" width="200" height="400" />
+  <img src="Pictures/s2.png" width="200" height="400" />
+  <img src="Pictures/s3.png" width="200" height="400" /> 
 </p>
 
