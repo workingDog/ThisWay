@@ -22,7 +22,7 @@ struct ContentView: View {
     
     @State private var router = RouteManager()
     @State private var searcher: SearchManager
-    @State private var query = "Coffee"
+    @State private var query = ""
     @State private var searchTask: Task<Void, Never>?
     @State private var path: [NavDestination] = []
 
