@@ -101,25 +101,24 @@ struct ContentView: View {
                     }
                 }
                 .navigationTitle("SEARCHED_PLACES")
-                .onSubmit(of: .search) {
-                    let trimmed = query.trim()
-                    guard
-                        trimmed.count >= 3,
-                        let location = router.location() else {
-                        searcher.places = []
-                        return
-                    }
-                    Task {
-                        await searcher.update(query: trimmed, near: location)
-                    }
-                }
+//                .onSubmit(of: .search) {
+//                    let trimmed = query.trim()
+//                    guard
+//                        trimmed.count >= 3,
+//                        let location = router.location() else {
+//                        searcher.places = []
+//                        return
+//                    }
+//                    Task {
+//                        await searcher.update(query: trimmed, near: location)
+//                    }
+//                }
             }
         }
         .environment(router)
         .task {
             router.locator.requestPermissionAndLocation()
         }
-        /*
         .onChange(of: query) {
             // cancel previous request immediately
             searchTask?.cancel()
@@ -144,7 +143,6 @@ struct ContentView: View {
                 await searcher.update(query: trimmed, near: location)
             }
         }
-         */
-        
+
     }
 }
