@@ -1,32 +1,35 @@
 #  ThisWay
 
-A simple map app with a big arrow that points the way and a quick place search.
+A simple map app that helps you find your way with a large arrow pointing toward your chosen destination and a quick place search.
 
+This code experiment started with just displaying the arrow and walking path on the map, it now includes storing **favorites**, with more features to come. 
 
-### Usage
+Work in progress. 
 
-Search for a place using the search field. Tap on the result to display the place on the map.
-Similarly with **Favorite** place (the green heart) to list the favorite places.
+## How to use it
 
-To just display the map with nothing else, tap the **map symbol**.
+Search for a place in the search field, then tap a result to see it on the map and view walking directions.
 
-Use the **Settings Gear** button to set the current location as the home location.
-Also the range in km to the search for a place from the current location.
+Tap the green **heart** to browse your favorite places and display one on the map.
 
-Then use the **Home** icon on the map panel to display the route back home.
+To view the map without a destination, tap the **map** icon.
 
-You can also set **Speaker** on, to hear the direction instructions.
+Open Settings using the **gear** icon to set your current location as Home. You can also adjust the search radius in kilometers.
 
-Use the **Binoculars** icon to look around at the destination.
+Tap the **Home** icon on the map panel to view the route back home.
 
+Turn on the **speaker** to hear directions.
 
-### Requirements
-For Mac, iPad and iPhone, iOS-27+
-
+Tap the **binoculars** icon to explore the area around your destination.
 
 <p float="left">
   <img src="Pictures/s1.png" width="200" height="400" />
   <img src="Pictures/s2.png" width="200" height="400" />
   <img src="Pictures/s3.png" width="200" height="400" /> 
 </p>
+
+
+### Requirements
+
+For Mac, iPad and iPhone, iOS-27+
 
