@@ -108,6 +108,7 @@
 
     },
     "Search distance %lld km" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ja" : {
           "stringUnit" : {
@@ -118,6 +119,9 @@
       }
     },
     "Search for a place" : {
+
+    },
+    "Search range: %lld km" : {
 
     },
     "SEARCHED_PLACES" : {

@@ -32,9 +32,8 @@ struct SettingsView: View {
                 
                 HStack {
                     Toggle("Point of Interest", isOn: $showPOI).bold()
-                        .font(.title2)
                         .toggleStyle(.automatic)
-                        .frame(width: 280, height: 44)
+                        .frame(width: 300, height: 44)
                     Spacer()
                 }
                 
@@ -53,10 +52,9 @@ struct SettingsView: View {
                     }
                 } label: {
                     Label(
-                        "Search distance \(Int(router.searchRange)) km",
+                        "Search range: \(Int(router.searchRange)) km",
                         systemImage: "location.magnifyingglass"
-                    )
-                    .font(.title2).bold()
+                    ).bold()
                 }
                 .buttonStyle(.plain)
                 .padding(.top, 40)
@@ -68,10 +66,9 @@ struct SettingsView: View {
                     }
                 } label: {
                     Label("SET_HOME", systemImage: "house.fill")
-                        .font(.title2)
                         .padding(.vertical, 20)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.bordered)
                 Spacer()
             }
         }
