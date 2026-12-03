@@ -13,7 +13,7 @@ import Foundation
 @Observable
 final class SearchManager {
     
-    var maxRange = 5000.0
+    var maxRange = 10000.0
     var places: [PlaceModel] = []
     
     private let completer = MKLocalSearchCompleter()

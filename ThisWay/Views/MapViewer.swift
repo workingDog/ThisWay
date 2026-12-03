@@ -28,6 +28,18 @@ struct MapViewer: View {
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
     
+    @AppStorage("storedMapStyle") private var mapType = 0
+    @AppStorage("showPOI") private var showPOI: Bool = false
+    
+    var mapStyle: MapStyle {
+        switch(mapType) {
+            case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
+            case 1: .hybrid(pointsOfInterest: showPOI ? .all : .excludingAll)
+            case 2: .imagery(elevation: .realistic)
+            default: .standard(elevation: .automatic, pointsOfInterest: .excludingAll)
+        }
+    }
+    
     var body: some View {
         ZStack(alignment: .topLeading) {
             AppBackground().ignoresSafeArea()
@@ -63,6 +75,12 @@ struct MapViewer: View {
                                 .font(.title)
                         }
                     }
+                }
+                .mapStyle(mapStyle)
+                .mapControls {
+                    MapUserLocationButton()
+                    MapCompass()
+                    MapScaleView()
                 }
             }
         }

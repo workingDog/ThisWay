@@ -58,6 +58,12 @@
         }
       }
     },
+    "Hybrid" : {
+
+    },
+    "Map type" : {
+
+    },
     "NEAR" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -93,6 +99,12 @@
       }
     },
     "places" : {
+
+    },
+    "Point of Interest" : {
+
+    },
+    "Satellite" : {
 
     },
     "Search distance %lld km" : {
@@ -141,6 +153,9 @@
           }
         }
       }
+    },
+    "Standard" : {
+
     },
     "TURN_LEFT" : {
       "extractionState" : "manual",

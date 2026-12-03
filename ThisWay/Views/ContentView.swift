@@ -22,9 +22,10 @@ struct ContentView: View {
     
     @State private var router = RouteManager()
     @State private var searcher: SearchManager
-    @State private var query = "Ginza"
+    @State private var query = "Coffee"
     @State private var searchTask: Task<Void, Never>?
     @State private var path: [NavDestination] = []
+
     
     init() {
         let router = RouteManager()
@@ -118,6 +119,7 @@ struct ContentView: View {
         .task {
             router.locator.requestPermissionAndLocation()
         }
+        /*
         .onChange(of: query) {
             // cancel previous request immediately
             searchTask?.cancel()
@@ -142,5 +144,7 @@ struct ContentView: View {
                 await searcher.update(query: trimmed, near: location)
             }
         }
+         */
+        
     }
 }
