@@ -7,9 +7,10 @@
 import SwiftUI
 import CoreLocation
 import SwiftData
+import MapKit
 
 
-struct DestinationPanel: View {
+struct DestinationPopup: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(RouteManager.self) var router
     @Environment(LookAroundSupport.self) var looker
@@ -20,18 +21,20 @@ struct DestinationPanel: View {
         ZStack(alignment: .topLeading) {
             AppBackground().ignoresSafeArea()
             
-            VStack(alignment: .center, spacing: 5) {
+            VStack(alignment: .leading, spacing: 5) {
                 
                 HStack {
-                    Text(RouteManager.asString(router.remainingDistance)).padding(5)
+                    modeIcon()
+                    Text(RouteManager.asString(router.remainingDistance))
                     Spacer()
-                    LookAroundButton(coordinate: router.tgtLocation?.coordinate).padding(5)
-                }
-                
-                Text(place.name)
+                    LookAroundButton(coordinate: router.tgtLocation?.coordinate)
+                }.padding(5)
+
+                Text(place.shortAddress)
                     .bold()
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
+                    .padding(5)
 
                 Button {
                     place.isFavorite.toggle()
@@ -63,6 +66,15 @@ struct DestinationPanel: View {
             try modelContext.save()
         } catch {
             print(error)
+        }
+    }
+    
+    private func modeIcon() -> Image {
+        switch router.transportMode {
+            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
+            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
+            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
+            default: Image(systemName: "figure.walk")
         }
     }
     

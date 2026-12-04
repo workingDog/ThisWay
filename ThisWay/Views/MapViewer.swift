@@ -52,7 +52,12 @@ struct MapViewer: View {
             
             VStack {
                 if !place.isEmptyPlace {
-                    Text(RouteManager.asString(router.remainingDistance))
+                    HStack {
+                        Spacer()
+                        modeIcon()
+                        Text(RouteManager.asString(router.remainingDistance))
+                        Spacer()
+                    }
                 }
                 Map(position: $cameraPosition) {
                     MapPolyline(router.route.polyline)
@@ -78,10 +83,9 @@ struct MapViewer: View {
 
                         Annotation("", coordinate: lastPoint.coordinate) {
                             if showFavorite {
-                                DestinationPanel(place: place)
+                                DestinationPopup(place: place)
                                     .environment(router)
                                     .environment(looker)
-                                    .padding(5)
                                     .background(.regularMaterial)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
                                     .shadow(radius: 4)
@@ -260,6 +264,15 @@ struct MapViewer: View {
             try modelContext.save()
         } catch {
             print(error)
+        }
+    }
+
+    private func modeIcon() -> Image {
+        switch router.transportMode {
+            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
+            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
+            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
+            default: Image(systemName: "figure.walk")
         }
     }
     
