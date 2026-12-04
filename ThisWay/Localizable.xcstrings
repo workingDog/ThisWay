@@ -24,6 +24,9 @@
         }
       }
     },
+    "Cancel" : {
+
+    },
     "GO_HOME" : {
       "extractionState" : "manual",
       "localizations" : {

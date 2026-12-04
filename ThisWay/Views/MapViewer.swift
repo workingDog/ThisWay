@@ -28,6 +28,9 @@ struct MapViewer: View {
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
     
+    @State private var showFavorite = false
+    @State private var looker = LookAroundSupport()
+    
     @AppStorage("storedMapStyle") private var mapType = 0
     @AppStorage("showPOI") private var showPOI: Bool = false
     
@@ -42,6 +45,7 @@ struct MapViewer: View {
     
     var body: some View {
         @Bindable var router = router
+        @Bindable var looker = looker
         
         ZStack(alignment: .topLeading) {
             AppBackground().ignoresSafeArea()
@@ -52,7 +56,10 @@ struct MapViewer: View {
                 }
                 Map(position: $cameraPosition) {
                     MapPolyline(router.route.polyline)
-                        .stroke(Color.blue, style: StrokeStyle(lineWidth: 5, lineCap: .round, dash: [1, 10]))
+                        .stroke(Color.blue, style: StrokeStyle(
+                            lineWidth: 5, lineCap: .round,
+                            dash: router.transportMode == MKDirectionsTransportType.walking.rawValue ? [1, 10] : [])
+                        )
                         .mapOverlayLevel(level: .aboveLabels)
                     if let location = router.locator.location {
                         Annotation("", coordinate: location.coordinate) {
@@ -68,16 +75,33 @@ struct MapViewer: View {
                     }
                     if router.route.polyline.pointCount > 0 {
                         let lastPoint = router.route.polyline.points()[router.route.polyline.pointCount - 1]
-                        
+
                         Annotation("", coordinate: lastPoint.coordinate) {
-                            Image(systemName: "mappin.and.ellipse")
-                                .resizable()
-                                .symbolRenderingMode(.palette)
-                                .foregroundStyle(.red, .red)
-                                .font(.title)
+                            if showFavorite {
+                                DestinationPanel(place: place)
+                                    .environment(router)
+                                    .environment(looker)
+                                    .padding(5)
+                                    .background(.regularMaterial)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    .shadow(radius: 4)
+                                    .contentShape(Rectangle())
+                            } else {
+                                Image(systemName: "mappin.and.ellipse")
+                                    .resizable()
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.red, .red)
+                                    .font(.title)
+                                    .onTapGesture {
+                                        showFavorite = true
+                                    }
+                            }
                         }
                     }
                 }
+                .simultaneousGesture(TapGesture().onEnded {
+                    showFavorite = false
+                })
                 .mapStyle(mapStyle)
                 .mapControls {
                     MapUserLocationButton()
@@ -86,6 +110,7 @@ struct MapViewer: View {
                 }
             }
         }
+        .environment(looker)
         .navigationBarBackButtonHidden()
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -95,25 +120,14 @@ struct MapViewer: View {
                     Image(systemName: "chevron.left")
                 }
             }
-            if !place.isEmptyPlace {
-                ToolbarItem(placement: .automatic) {
-                    Button {
-                        place.isFavorite.toggle()
-                        saveFavoriteChange()
-                    } label: {
-                        Image(systemName: place.isFavorite ? "heart.fill" : "heart.slash.fill").font(.title2)
-                    }
-                    .tint(.green)
-                }
-            }
             ToolbarItem(placement: .bottomBar) {
                 Picker("", selection: $router.transportMode) {
                     Image(systemName: "figure.walk")
                         .tag(MKDirectionsTransportType.walking.rawValue)
-
+                    
                     Image(systemName: "car")
                         .tag(MKDirectionsTransportType.automobile.rawValue)
-
+                    
                     Image(systemName: "bicycle")
                         .tag(MKDirectionsTransportType.cycling.rawValue)
                 }
@@ -129,17 +143,14 @@ struct MapViewer: View {
                 .tint(speechOn ? .accentColor : .primary)
             }
             ToolbarItem(placement: .automatic) {
-                HStack {
-                    LookAroundButton(coordinate: router.tgtLocation?.coordinate).padding(10)
-                    Button {
-                        if let home = HomeLocation.current {
-                            let location = CLLocation(latitude: home.latitude, longitude: home.longitude)
-                            router.tgtLocation = location
-                            router.getRoute()
-                        }
-                    } label: {
-                        Image(systemName: "house.fill")
+                Button {
+                    if let home = HomeLocation.current {
+                        let location = CLLocation(latitude: home.latitude, longitude: home.longitude)
+                        router.tgtLocation = location
+                        router.getRoute()
                     }
+                } label: {
+                    Image(systemName: "house.fill")
                 }
             }
         }
@@ -169,6 +180,7 @@ struct MapViewer: View {
         .task {
             doRoutePlanning()
         }
+        .lookAroundViewer(isPresented: $looker.showingLookAround, initialScene: looker.scene)
     }
     
     private func doRoutePlanning() {
@@ -178,13 +190,6 @@ struct MapViewer: View {
             router.tgtLocation = place.location
             router.getRoute()
             updateCameraHeading()
-        }
-        if let userLocation = router.location() {
-            cameraPosition = .camera(
-                MapCamera(
-                    centerCoordinate: userLocation.coordinate,
-                    distance: 5000, heading: 0, pitch: 0)
-            )
         }
     }
     

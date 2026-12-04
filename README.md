@@ -20,7 +20,11 @@ Tap the **Home** icon on the map panel to view the route back home.
 
 Turn on the **speaker** to hear directions.
 
-Tap the **binoculars** icon to explore the area around your destination.
+Tap the destination **mappin** to popup a dialogue, then tap green **heart** to turn this location  favorite on/off. 
+Similarly, tap the **binoculars** icon to explore the area around your destination. 
+
+From **bottom toolbar** select the transport mode, walking, driving and cycling.
+  
 
 <p float="left">
   <img src="Pictures/s1.png" width="200" height="400" />
