@@ -27,6 +27,15 @@
     "Cancel" : {
 
     },
+    "Done" : {
+
+    },
+    "Edit Place" : {
+
+    },
+    "Full address" : {
+
+    },
     "GO_HOME" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -67,6 +76,9 @@
     "Map type" : {
 
     },
+    "Name" : {
+
+    },
     "NEAR" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -101,7 +113,13 @@
         }
       }
     },
+    "Note" : {
+
+    },
     "Paste coordinates" : {
+
+    },
+    "Phone" : {
 
     },
     "places" : {
@@ -163,6 +181,9 @@
           }
         }
       }
+    },
+    "Short address" : {
+
     },
     "Standard" : {
 

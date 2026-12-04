@@ -148,7 +148,6 @@ struct MapViewer: View {
                           ? "dot.radiowaves.left.and.right"
                           : "location.circle")
                 }
-   //             .tint(router.showPulsingMarker ? .red : .primary)
             }
             ToolbarItem(placement: .automatic) {
                 Button {

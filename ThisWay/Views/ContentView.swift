@@ -11,7 +11,7 @@ import MapKit
 
 
 enum NavDestination: Hashable {
-    case places
+    case places // not used yet
     case favorites
     case map(place: PlaceModel)
     case settings
@@ -25,7 +25,7 @@ struct ContentView: View {
     @State private var query = ""
     @State private var searchTask: Task<Void, Never>?
     @State private var path: [NavDestination] = []
-
+    
     
     init() {
         let router = RouteManager()
@@ -42,22 +42,21 @@ struct ContentView: View {
                     if router.location() != nil {
                         List(searcher.places) { place in
                             if router.crowDistanceDouble(place: place) <= (router.searchRange * searcher.maxRange) {
-                                PlaceRow(place: place)
-                                    .onTapGesture {
-                                        path.append(.map(place: place))
-                                    }
-                                    .background {
-                                        RoundedRectangle(cornerRadius: 14)
-                                            .fill(Color.blue.opacity(0.12))
-                                            .overlay {
-                                                RoundedRectangle(cornerRadius: 14)
-                                                    .stroke(Color.blue.opacity(0.4), lineWidth: 1)
-                                            }
-                                    }
-                                    .listRowInsets(EdgeInsets(top: 2.5, leading: 5, bottom: 2.5, trailing: 5))
-                                    .listRowSpacing(5)
-                                    .listRowBackground(Color.clear)
-                                    .listRowSeparator(.hidden)
+                                PlaceRow(place: place) {
+                                    path.append(.map(place: place))
+                                }
+                                .background {
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .fill(Color.blue.opacity(0.12))
+                                        .overlay {
+                                            RoundedRectangle(cornerRadius: 14)
+                                                .stroke(Color.blue.opacity(0.4), lineWidth: 1)
+                                        }
+                                }
+                                .listRowInsets(EdgeInsets(top: 2.5, leading: 5, bottom: 2.5, trailing: 5))
+                                .listRowSpacing(5)
+                                .listRowBackground(Color.clear)
+                                .listRowSeparator(.hidden)
                             }
                         }
                         .listStyle(.plain)
@@ -71,7 +70,7 @@ struct ContentView: View {
                     switch destination {
                         case .map(let place): MapViewer(place: place, path: $path)
                         case .favorites: FavoritesView(path: $path)
-                        case .places: Text("places")
+                        case .places: Text("places")  // not used yet
                         case .settings: SettingsView()
                     }
                 }
@@ -101,18 +100,18 @@ struct ContentView: View {
                     }
                 }
                 .navigationTitle("SEARCHED_PLACES")
-//                .onSubmit(of: .search) {
-//                    let trimmed = query.trim()
-//                    guard
-//                        trimmed.count >= 3,
-//                        let location = router.location() else {
-//                        searcher.places = []
-//                        return
-//                    }
-//                    Task {
-//                        await searcher.update(query: trimmed, near: location)
-//                    }
-//                }
+                //                .onSubmit(of: .search) {
+                //                    let trimmed = query.trim()
+                //                    guard
+                //                        trimmed.count >= 3,
+                //                        let location = router.location() else {
+                //                        searcher.places = []
+                //                        return
+                //                    }
+                //                    Task {
+                //                        await searcher.update(query: trimmed, near: location)
+                //                    }
+                //                }
             }
         }
         .environment(router)
@@ -143,6 +142,6 @@ struct ContentView: View {
                 await searcher.update(query: trimmed, near: location)
             }
         }
-
+        
     }
 }

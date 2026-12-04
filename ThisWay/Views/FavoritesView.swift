@@ -23,22 +23,13 @@ struct FavoritesView: View {
             
             List {
                 ForEach(places) { place in
-                    PlaceRow(place: place)
-                        .background {
-                            RoundedRectangle(cornerRadius: 14)
-                                .fill(Color.blue.opacity(0.12))
-                                .overlay {
-                                    RoundedRectangle(cornerRadius: 14)
-                                        .stroke(Color.blue.opacity(0.4), lineWidth: 1)
-                                }
-                        }
-                        .listRowInsets(EdgeInsets(top: 2.5, leading: 5, bottom: 2.5, trailing: 5))
-                        .listRowSpacing(5)
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
-                        .onTapGesture {
-                            path.append(.map(place: place))
-                        }
+                    PlaceRow(place: place) {
+                        path.append(.map(place: place))
+                    }
+                    .listRowInsets(EdgeInsets(top: 2.5, leading: 5, bottom: 2.5, trailing: 5))
+                    .listRowSpacing(5)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
                 .onDelete(perform: deletePlaces)
             }
@@ -106,5 +97,5 @@ struct FavoritesView: View {
         }
         return nil
     }
-
+    
 }
