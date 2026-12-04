@@ -2,7 +2,8 @@
 
 A simple map app that helps you find your way with a large arrow pointing toward your chosen destination and a quick place search.
 
-This code experiment started with just displaying the arrow and walking path on the map, it now includes storing **favorites**, with more features to come. 
+This code experiment started with just displaying the arrow and walking path on the map. It now includes storing **favorites**, 
+walking, driving and cycling mode with more features to come. 
 
 Work in progress. 
 
@@ -20,10 +21,10 @@ Tap the **Home** icon on the map panel to view the route back home.
 
 Turn on the **speaker** to hear directions.
 
-Tap the destination **mappin** to popup a dialogue, then tap green **heart** to turn this location  favorite on/off. 
+Tap the destination **mappin** to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off. 
 Similarly, tap the **binoculars** icon to explore the area around your destination. 
 
-From **bottom toolbar** select the transport mode, walking, driving and cycling.
+From the **bottom toolbar** , select the transport mode, walking, driving or cycling.
   
 
 <p float="left">
