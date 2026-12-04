@@ -5,6 +5,7 @@
 //  Created by Ringo Wathelet on 2026/12/02.
 //
 import SwiftUI
+import Foundation
 import SwiftData
 import CoreLocation
 import MapKit
@@ -44,20 +45,66 @@ struct FavoritesView: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ClipboardView() { coord in
+                    // here only when coord is good
+                    Task {
+                        if let pastePlace = await findPlace(coord: coord) {
+                            pastePlace.isFavorite = true
+                            savePlace(pastePlace)
+                        }
+                    }
+                }
+            }
+        }
+        
     }
     
     private func deletePlaces(at offsets: IndexSet) {
         // Capture the models before deleting, since @Query will refresh.
         let placesToDelete = offsets.map { places[$0] }
-        
         for place in placesToDelete {
             modelContext.delete(place)
         }
-        
         do {
             try modelContext.save()
         } catch {
             print("Failed to delete places: \(error)")
         }
     }
+    
+    private func savePlace(_ place: PlaceModel) {
+        do {
+            let id = place.placeId
+            var descriptor = FetchDescriptor<PlaceModel>(
+                predicate: #Predicate { $0.placeId == id }
+            )
+            descriptor.fetchLimit = 1
+            if try modelContext.fetch(descriptor).isEmpty {
+                modelContext.insert(place)
+            }
+            try modelContext.save()
+        } catch {
+            print(error)
+        }
+    }
+    
+    private func findPlace(coord: CLLocationCoordinate2D) async -> PlaceModel? {
+        let location = CLLocation(latitude: coord.latitude, longitude: coord.longitude)
+        guard let request = MKReverseGeocodingRequest(location: location) else {
+            return nil
+        }
+        do {
+            let mapItems = try await request.mapItems
+            let places = mapItems.map { PlaceModel(item: $0) }
+            if let first = places.first {
+                return first
+            }
+        } catch {
+            print("Reverse geocoding error:", error)
+        }
+        return nil
+    }
+
 }

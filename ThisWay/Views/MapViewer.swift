@@ -17,12 +17,6 @@ struct MapViewer: View {
     let place: PlaceModel
     @Binding var path: [NavDestination]
     
-    // stored favorite places
-    @Query private var places: [PlaceModel]
-    
-    // a place from the clipboard paste
-    @State private var pastePlace = PlaceModel()
-    
     @State private var voiceNavi = VoiceNavigator()
     @State private var speechOn: Bool = false
     
@@ -105,35 +99,9 @@ struct MapViewer: View {
                             }
                         }
                     }
-                    
-                    // from the clipboard
-                    if !pastePlace.isEmptyPlace {
-                        Annotation("", coordinate: pastePlace.coordinates) {
-                            if pastePlace.showPopup {
-                                DestinationPopup(place: pastePlace)
-                                    .environment(router)
-                                    .environment(looker)
-                                    .background(.regularMaterial)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                                    .shadow(radius: 4)
-                                    .contentShape(Rectangle())
-                            } else {
-                                Image(systemName: "mappin.and.ellipse")
-                                    .resizable()
-                                    .symbolRenderingMode(.palette)
-                                    .foregroundStyle(.red, .red)
-                                    .font(.title)
-                                    .onTapGesture {
-                                        pastePlace.showPopup = true
-                                    }
-                            }
-                        }
-                    }
-                    
                 }
                 .simultaneousGesture(TapGesture().onEnded {
                     place.showPopup = false
-                    pastePlace.showPopup = false
                 })
                 .mapStyle(mapStyle)
                 .mapControls {
@@ -166,18 +134,6 @@ struct MapViewer: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 200)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                ClipboardView() { coord in
-                    // here only when coord is good, else nothing happends
-                    pastePlace.placeId = UUID()
-                    pastePlace.lat = coord.latitude
-                    pastePlace.lon = coord.longitude
-                    cameraPosition = .region(MKCoordinateRegion(
-                        center: coord,
-                        span: MKCoordinateSpan(latitudeDelta: 0.01,longitudeDelta: 0.01))
-                    )
-                }
             }
             ToolbarItem(placement: .automatic) {
                 Button {

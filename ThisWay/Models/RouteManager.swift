@@ -180,7 +180,6 @@ final class RouteManager {
         remainingDistance = remaining
     }
 
-    
     static func asString(_ dist: Double) -> String {
         if dist < 1_000 {
             return "\(Int(dist)) m "

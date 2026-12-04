@@ -32,8 +32,10 @@ struct ClipboardView: View {
             onCoordinate(coordinate)
             
         } label: {
-            Image(systemName: "heart.text.clipboard")
+            Image(systemName: "heart.text.clipboard").font(.title2)
+                .foregroundStyle(.green, .primary)
         }
+        .buttonStyle(.plain)
         .accessibilityLabel("Paste coordinates")
     }
 }
