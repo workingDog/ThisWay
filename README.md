@@ -17,11 +17,14 @@ To view the map without a destination, tap the **map** icon.
 
 Open Settings using the **gear** icon to set your current location as Home. You can also adjust the search radius in kilometers.
 
-Tap the **Home** icon on the map panel to view the route back home.
+Tap the **home** icon on the map panel to view the route back home.
+
+Tap the **clipboard** icon to paste a new place at the clipboard "latitude,longitude" location.
 
 Turn on the **speaker** to hear directions.
 
 Tap the destination **mappin** to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off. 
+
 Similarly, tap the **binoculars** icon to explore the area around your destination. 
 
 From the **bottom toolbar** , select the transport mode, walking, driving or cycling.

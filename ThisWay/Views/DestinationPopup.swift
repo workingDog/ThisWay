@@ -27,7 +27,7 @@ struct DestinationPopup: View {
                     modeIcon()
                     Text(RouteManager.asString(router.remainingDistance))
                     Spacer()
-                    LookAroundButton(coordinate: router.tgtLocation?.coordinate)
+                    LookAroundButton(coordinate: place.coordinates)
                 }.padding(5)
 
                 Text(place.shortAddress)

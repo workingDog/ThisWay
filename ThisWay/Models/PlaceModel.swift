@@ -22,8 +22,10 @@ final class PlaceModel {
     var phone: String
     var isFavorite: Bool
     var createdAt: Date
-    
+
     @Attribute(.codable) var itemId: String?
+    
+    var showPopup: Bool = false  // for the UI only
     
     init(placeid: UUID, name: String, note: String, fullAddress: String, shortAddress: String, phone: String, lat: Double, lon: Double, itemId: String?, isFavorite: Bool) {
         self.placeId = placeid
@@ -67,7 +69,7 @@ final class PlaceModel {
         self.createdAt = .now
     }
     
-    var coordinates: CLLocationCoordinate2D? {
+    var coordinates: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: lat, longitude: lon)
     }
     

@@ -17,7 +17,11 @@ struct MapViewer: View {
     let place: PlaceModel
     @Binding var path: [NavDestination]
     
+    // stored favorite places
     @Query private var places: [PlaceModel]
+    
+    // a place from the clipboard paste
+    @State private var pastePlace = PlaceModel()
     
     @State private var voiceNavi = VoiceNavigator()
     @State private var speechOn: Bool = false
@@ -28,7 +32,6 @@ struct MapViewer: View {
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
     
-    @State private var showFavorite = false
     @State private var looker = LookAroundSupport()
     
     @AppStorage("storedMapStyle") private var mapType = 0
@@ -82,7 +85,7 @@ struct MapViewer: View {
                         let lastPoint = router.route.polyline.points()[router.route.polyline.pointCount - 1]
 
                         Annotation("", coordinate: lastPoint.coordinate) {
-                            if showFavorite {
+                            if place.showPopup {
                                 DestinationPopup(place: place)
                                     .environment(router)
                                     .environment(looker)
@@ -97,14 +100,40 @@ struct MapViewer: View {
                                     .foregroundStyle(.red, .red)
                                     .font(.title)
                                     .onTapGesture {
-                                        showFavorite = true
+                                        place.showPopup = true
                                     }
                             }
                         }
                     }
+                    
+                    // from the clipboard
+                    if !pastePlace.isEmptyPlace {
+                        Annotation("", coordinate: pastePlace.coordinates) {
+                            if pastePlace.showPopup {
+                                DestinationPopup(place: pastePlace)
+                                    .environment(router)
+                                    .environment(looker)
+                                    .background(.regularMaterial)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                                    .shadow(radius: 4)
+                                    .contentShape(Rectangle())
+                            } else {
+                                Image(systemName: "mappin.and.ellipse")
+                                    .resizable()
+                                    .symbolRenderingMode(.palette)
+                                    .foregroundStyle(.red, .red)
+                                    .font(.title)
+                                    .onTapGesture {
+                                        pastePlace.showPopup = true
+                                    }
+                            }
+                        }
+                    }
+                    
                 }
                 .simultaneousGesture(TapGesture().onEnded {
-                    showFavorite = false
+                    place.showPopup = false
+                    pastePlace.showPopup = false
                 })
                 .mapStyle(mapStyle)
                 .mapControls {
@@ -137,6 +166,18 @@ struct MapViewer: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 200)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                ClipboardView() { coord in
+                    // here only when coord is good, else nothing happends
+                    pastePlace.placeId = UUID()
+                    pastePlace.lat = coord.latitude
+                    pastePlace.lon = coord.longitude
+                    cameraPosition = .region(MKCoordinateRegion(
+                        center: coord,
+                        span: MKCoordinateSpan(latitudeDelta: 0.01,longitudeDelta: 0.01))
+                    )
+                }
             }
             ToolbarItem(placement: .automatic) {
                 Button {
@@ -183,6 +224,8 @@ struct MapViewer: View {
         }
         .task {
             doRoutePlanning()
+            // 35.6816, 139.77555
+            // print("----> MapView place.coordinates: \(place.coordinates)")
         }
         .lookAroundViewer(isPresented: $looker.showingLookAround, initialScene: looker.scene)
     }
