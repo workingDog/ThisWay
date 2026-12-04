@@ -57,22 +57,19 @@ struct MapViewer: View {
                     }
                 }
                 Map(position: $cameraPosition) {
+                    
+              //      UserAnnotation()
+                    
                     MapPolyline(router.route.polyline)
                         .stroke(Color.blue, style: StrokeStyle(
                             lineWidth: 5, lineCap: .round,
                             dash: router.transportMode == MKDirectionsTransportType.walking.rawValue ? [1, 10] : [])
                         )
                         .mapOverlayLevel(level: .aboveLabels)
+
                     if let location = router.locator.location {
                         Annotation("", coordinate: location.coordinate) {
-                            Image(systemName: "location.north.circle")
-                                .resizable()
-                                .rotationEffect(
-                                    .degrees(router.routeBearing - router.locator.headingDegrees)
-                                )
-                                .symbolRenderingMode(.palette)
-                                .foregroundStyle(.red, .red)
-                                .font(.system(size: 40))
+                            PulsingMarker().frame(width: 30, height: 30)
                         }
                     }
                     if router.route.polyline.pointCount > 0 {
@@ -142,6 +139,16 @@ struct MapViewer: View {
                     Image(systemName: "speaker.wave.3.fill")
                 }
                 .tint(speechOn ? .accentColor : .primary)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    router.showPulsingMarker.toggle()
+                } label: {
+                    Image(systemName: router.showPulsingMarker
+                          ? "dot.radiowaves.left.and.right"
+                          : "location.circle")
+                }
+   //             .tint(router.showPulsingMarker ? .red : .primary)
             }
             ToolbarItem(placement: .automatic) {
                 Button {

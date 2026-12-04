@@ -13,6 +13,8 @@ import MapKit
 @Observable
 final class RouteManager {
     
+    var showPulsingMarker = true
+    
     // service for user location 
     let locator = LocationService()
     // target location

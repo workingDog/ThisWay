@@ -10,13 +10,26 @@
 		C794DF122F37445300ED1AB6 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = C794DF112F37445300ED1AB6 /* README.md */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		C74A94A630C2B013009C1AE6 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		C71E4A9C2F358562000B6C0F /* ThisWay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ThisWay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C794DF112F37445300ED1AB6 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		C78B4AFB2F35A32D00ABF5E2 /* Exceptions for "ThisWay" folder in "ThisWay" target */ = {
+		C7BB0B3730C2B4D200EA7FF6 /* Exceptions for "ThisWay" folder in "ThisWay" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -29,7 +42,7 @@
 		C71E4A9E2F358562000B6C0F /* ThisWay */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				C78B4AFB2F35A32D00ABF5E2 /* Exceptions for "ThisWay" folder in "ThisWay" target */,
+				C7BB0B3730C2B4D200EA7FF6 /* Exceptions for "ThisWay" folder in "ThisWay" target */,
 			);
 			path = ThisWay;
 			sourceTree = "<group>";
@@ -88,6 +101,7 @@
 				C71E4A982F358562000B6C0F /* Sources */,
 				C71E4A992F358562000B6C0F /* Frameworks */,
 				C71E4A9A2F358562000B6C0F /* Resources */,
+				C74A94A630C2B013009C1AE6 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
@@ -111,7 +125,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2630;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					C71E4A9B2F358562000B6C0F = {
