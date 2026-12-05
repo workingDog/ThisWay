@@ -19,6 +19,7 @@ struct MapViewer: View {
     
     @State private var voiceNavi = VoiceNavigator()
     @State private var speechOn: Bool = false
+    @State private var showHome: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
     
@@ -151,13 +152,18 @@ struct MapViewer: View {
             }
             ToolbarItem(placement: .automatic) {
                 Button {
-                    if let home = HomeLocation.current {
-                        let location = CLLocation(latitude: home.latitude, longitude: home.longitude)
-                        router.tgtLocation = location
-                        router.getRoute()
+                    showHome.toggle()
+                    if showHome {
+                        if let home = HomeLocation.current {
+                            let location = CLLocation(latitude: home.latitude, longitude: home.longitude)
+                            router.tgtLocation = location
+                            router.getRoute()
+                        }
+                    } else {
+                        doRoutePlanning()
                     }
                 } label: {
-                    Image(systemName: "house.fill")
+                    Image(systemName: showHome ? "house.fill" : "house.slash.fill")
                 }
             }
         }
@@ -186,8 +192,6 @@ struct MapViewer: View {
         }
         .task {
             doRoutePlanning()
-            // 35.6816, 139.77555
-            // print("----> MapView place.coordinates: \(place.coordinates)")
         }
         .lookAroundViewer(isPresented: $looker.showingLookAround, initialScene: looker.scene)
     }
