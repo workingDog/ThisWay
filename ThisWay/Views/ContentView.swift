@@ -61,9 +61,6 @@ struct ContentView: View {
                         }
                         .listStyle(.plain)
                         .scrollContentBackground(.hidden)
-                        .searchable(text: $query,
-                                    placement: .navigationBarDrawer(displayMode: .always),
-                                    prompt: "Search for a place")
                     }
                 }
                 .navigationDestination(for: NavDestination.self) { destination in
@@ -75,7 +72,7 @@ struct ContentView: View {
                     }
                 }
                 .toolbar {
-                    ToolbarItem(placement: .bottomBar) {
+                    ToolbarItem(placement: .automatic) {
                         Button {
                             path.append(.favorites)
                         } label: {
@@ -83,14 +80,14 @@ struct ContentView: View {
                         }
                         .tint(.green)
                     }
-                    ToolbarItem(placement: .bottomBar) {
+                    ToolbarItem(placement: .automatic) {
                         Button {
                             path.append(.map(place: PlaceModel()))
                         } label: {
                             Image(systemName: "map")
                         }
                     }
-                    ToolbarItem(placement: .bottomBar) {
+                    ToolbarItem(placement: .automatic) {
                         Button {
                             path.append(.settings)
                         } label: {
@@ -112,6 +109,31 @@ struct ContentView: View {
                 //                        await searcher.update(query: trimmed, near: location)
                 //                    }
                 //                }
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.primary)
+                    TextField("Search for a place", text: $query)
+                        .textFieldStyle(.plain)
+                        .autocorrectionDisabled()
+                    if !query.isEmpty {
+                        Button {
+                            query = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill").foregroundStyle(.primary)
+                        }
+                    }
+                }
+                .frame(height: 45)
+                .background {
+                    RoundedRectangle(cornerRadius: 14)
+                        .fill(Color.blue.opacity(0.12))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 14)
+                                .stroke(Color.blue.opacity(0.4), lineWidth: 1)
+                        }
+                }
+                .padding(12)
             }
         }
         .environment(router)
