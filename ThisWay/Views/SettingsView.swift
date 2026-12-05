@@ -100,12 +100,12 @@ struct SettingsView: View {
         guard let currentLoc = router.location() else { return }
         HomeLocation.current = currentLoc.coordinate
         Task {
-            await findHomePlace(near: currentLoc)
+            await makeHomePlace(near: currentLoc)
         }
     }
     
     @MainActor
-    private func findHomePlace(near location: CLLocation) async {
+    private func makeHomePlace(near location: CLLocation) async {
         do {
             let request = MKReverseGeocodingRequest(location: location)
             guard let place = try await request?.mapItems.first else { return }

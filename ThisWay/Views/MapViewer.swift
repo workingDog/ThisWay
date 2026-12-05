@@ -154,6 +154,8 @@ struct MapViewer: View {
                           ? "dot.radiowaves.left.and.right"
                           : "location.circle")
                 }
+                .buttonStyle(.plain)
+                .frame(width: 30, height: 25)
             }
 //            ToolbarItem(placement: .automatic) {
 //                Button {
