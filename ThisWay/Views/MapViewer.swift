@@ -61,6 +61,7 @@ struct MapViewer: View {
                     
               //      UserAnnotation()
                     
+                    // the path from user to destination
                     MapPolyline(router.route.polyline)
                         .stroke(Color.blue, style: StrokeStyle(
                             lineWidth: 5, lineCap: .round,
@@ -68,11 +69,14 @@ struct MapViewer: View {
                         )
                         .mapOverlayLevel(level: .aboveLabels)
 
+                    // user location
                     if let location = router.locator.location {
                         Annotation("", coordinate: location.coordinate) {
                             PulsingMarker().frame(width: 30, height: 30)
                         }
                     }
+                    
+                    // destination place
                     if router.route.polyline.pointCount > 0 {
                         let lastPoint = router.route.polyline.points()[router.route.polyline.pointCount - 1]
 
