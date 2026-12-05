@@ -21,7 +21,7 @@ struct SettingsView: View {
             
             ScrollView {
                 VStack (alignment: .leading, spacing: 30) {
-                    Text("Map type").font(.title2).bold()
+                    Text("Map type").bold().padding(.top, 40)
                     HStack {
                         Picker("", selection: $mapType) {
                             Text("Standard").tag(0)
