@@ -14,6 +14,7 @@ import CoreLocation
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(RouteManager.self) var router
+    @Environment(SearchManager.self) var searcher
     
     @Query private var places: [PlaceModel]
     
@@ -23,6 +24,9 @@ struct SettingsView: View {
     @State private var homePlace: PlaceModel?
     
     var body: some View {
+        let rangeInKilometers = Measurement(value: searcher.searchRange, unit: UnitLength.meters)
+            .converted(to: .kilometers)
+        
         ZStack(alignment: .topLeading) {
             AppBackground().ignoresSafeArea()
             
@@ -50,10 +54,10 @@ struct SettingsView: View {
                     Menu {
                         ForEach([5, 10, 20, 30, 40, 50, 60, 70 ,80, 90, 100].reversed(), id: \.self) { km in
                             Button {
-                                router.searchRange = Double(km)
-                                router.storeSettings()
+                                searcher.searchRange = Double(km * 1000)
+                                searcher.storeSettings()
                             } label: {
-                                if router.searchRange == Double(km) {
+                                if searcher.searchRange == Double(km * 1000) {
                                     Label("\(km) km", systemImage: "checkmark")
                                 } else {
                                     Text("\(km) km")
@@ -62,7 +66,7 @@ struct SettingsView: View {
                         }
                     } label: {
                         Label(
-                            "Search range: \(Int(router.searchRange)) km",
+                            "Search range: \(rangeInKilometers.formatted(.measurement(width: .abbreviated)))",
                             systemImage: "location.magnifyingglass"
                         ).bold()
                     }

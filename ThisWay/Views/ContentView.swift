@@ -21,17 +21,12 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     
     @State private var router = RouteManager()
-    @State private var searcher: SearchManager
+    @State private var searcher = SearchManager()
+    
     @State private var query = ""
     @State private var searchTask: Task<Void, Never>?
     @State private var path: [NavDestination] = []
     
-    
-    init() {
-        let router = RouteManager()
-        _router = State(initialValue: router)
-        _searcher = State(initialValue: SearchManager(router: router))
-    }
     
     var body: some View {
         NavigationStack(path: $path) {
@@ -41,7 +36,7 @@ struct ContentView: View {
                 Group {
                     if router.location() != nil {
                         List(searcher.places) { place in
-                            if router.crowDistanceDouble(place: place) <= (router.searchRange * searcher.maxRange) {
+                            if router.crowDistanceDouble(place: place) <= searcher.searchRange {
                                 PlaceRow(place: place) {
                                     path.append(.map(place: place))
                                 }
@@ -97,18 +92,6 @@ struct ContentView: View {
                     }
                 }
                 .navigationTitle("SEARCHED_PLACES")
-                //                .onSubmit(of: .search) {
-                //                    let trimmed = query.trim()
-                //                    guard
-                //                        trimmed.count >= 3,
-                //                        let location = router.location() else {
-                //                        searcher.places = []
-                //                        return
-                //                    }
-                //                    Task {
-                //                        await searcher.update(query: trimmed, near: location)
-                //                    }
-                //                }
             }
             .safeAreaInset(edge: .top, spacing: 0) {
                 HStack(spacing: 10) {
@@ -137,6 +120,7 @@ struct ContentView: View {
             }
         }
         .environment(router)
+        .environment(searcher)
         .task {
             router.locator.requestPermissionAndLocation()
         }

@@ -13,16 +13,25 @@ import Foundation
 @Observable
 final class SearchManager {
     
-    var maxRange = 10000.0
     var places: [PlaceModel] = []
+    var searchRange: Double = 100000.0  // m
     
     private let completer = MKLocalSearchCompleter()
     private var queryID: Int = 0
+
+    init() {
+        retrieveSettings()
+    }
     
-    private let router: RouteManager  
+    func storeSettings() {
+        UserDefaults.standard.set(searchRange, forKey: "searchRange")
+    }
     
-    init(router: RouteManager) {
-        self.router = router
+    func retrieveSettings() {
+        searchRange = UserDefaults.standard.double(forKey: "searchRange")
+        if searchRange <= 0.0 {
+            searchRange = 100000.0
+        }
     }
     
     func update(query: String, near location: CLLocation) async {
@@ -30,8 +39,8 @@ final class SearchManager {
         request.naturalLanguageQuery = query
         request.region = MKCoordinateRegion(
             center: location.coordinate,
-            latitudinalMeters: router.searchRange * 1000.0,
-            longitudinalMeters: router.searchRange * 1000.0
+            latitudinalMeters: searchRange,
+            longitudinalMeters: searchRange
         )
         let search = MKLocalSearch(request: request)
         do {

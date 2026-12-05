@@ -169,7 +169,7 @@
     "Search for a place" : {
 
     },
-    "Search range: %lld km" : {
+    "Search range: %@" : {
 
     },
     "SEARCHED_PLACES" : {
