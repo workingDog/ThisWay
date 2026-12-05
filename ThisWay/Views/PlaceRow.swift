@@ -7,7 +7,6 @@
 import SwiftUI
 
 
-
 struct PlaceRow: View {
     @Environment(RouteManager.self) private var router
     @State private var showEdit = false
