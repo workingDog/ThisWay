@@ -28,7 +28,7 @@ final class PlaceModel {
     var phone: String
     var isFavorite: Bool
     var createdAt: Date
-
+    
     @Attribute(.codable) var itemId: String?
     
     // for the UI only, will not be stored in SwiftData
@@ -47,6 +47,17 @@ final class PlaceModel {
         self.fullAddress = fullAddress
         self.shortAddress = shortAddress
         self.phone = phone
+        self.placeId = placeid
+        self.name = name
+        self.note = note
+        self.fullAddress = fullAddress
+        self.shortAddress = shortAddress
+        self.phone = phone
+        self.lat = lat
+        self.lon = lon
+        self.itemId = itemId
+        self.isFavorite = isFavorite
+        self.createdAt = .now
         self.lat = lat
         self.lon = lon
         self.itemId = itemId
@@ -94,12 +105,19 @@ final class PlaceModel {
         placeId == PlaceIDs.empty
     }
     
-    private enum PlaceIDs {
-        static let empty = UUID(
-            uuidString: "00000000-0000-0000-0000-000000000000"
-        )!
+    var isHomePlace: Bool {
+        placeId == PlaceIDs.home
     }
     
+}
+
+enum PlaceIDs {
+    static let empty = UUID(
+        uuidString: "00000000-0000-0000-0000-000000000000"
+    )!
+    static let home = UUID(
+        uuidString: "11111111-1111-1111-1111-111111111111"
+    )!
 }
 
 

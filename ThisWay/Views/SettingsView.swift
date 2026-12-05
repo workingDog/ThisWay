@@ -4,16 +4,23 @@
 //
 //  Created by Ringo Wathelet on 2026/02/09.
 //
+import MapKit
 import SwiftUI
+import SwiftData
+import Foundation
 import CoreLocation
 
 
-
 struct SettingsView: View {
+    @Environment(\.modelContext) private var modelContext
     @Environment(RouteManager.self) var router
+    
+    @Query private var places: [PlaceModel]
     
     @AppStorage("storedMapStyle") private var mapType = 0
     @AppStorage("showPOI") private var showPOI: Bool = true
+    
+    @State private var homePlace: PlaceModel?
     
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -21,7 +28,7 @@ struct SettingsView: View {
             
             ScrollView {
                 VStack (alignment: .leading, spacing: 30) {
-                    Text("Map type").bold().padding(.top, 40)
+                    Text("Map types").bold().padding(.top, 40)
                     HStack {
                         Picker("", selection: $mapType) {
                             Text("Standard").tag(0)
@@ -34,7 +41,7 @@ struct SettingsView: View {
                     }
                     
                     HStack {
-                        Toggle("Point of Interest", isOn: $showPOI).bold()
+                        Toggle("Points of Interest", isOn: $showPOI).bold()
                             .toggleStyle(.automatic)
                             .frame(width: 300, height: 44)
                         Spacer()
@@ -64,19 +71,81 @@ struct SettingsView: View {
                     .padding(.bottom, 40)
                     
                     Button {
-                        if let currentPos = router.location() {
-                            HomeLocation.current = currentPos.coordinate
-                        }
+                        setHomePlace()
                     } label: {
                         Label("SET_HOME", systemImage: "house.fill")
                             .padding(.vertical, 20)
                     }
                     .buttonStyle(.bordered)
+                    
+                    if let home = homePlace {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Home")
+                            Text(home.name)
+                        }
+                    }
+                    
                     Spacer()
                 }
             }
             .padding(.horizontal, 10)
             .padding(.top, 20)
         }
+        .onAppear {
+            homePlace = places.first { $0.isHomePlace }
+        }
     }
+    
+    private func setHomePlace() {
+        guard let currentLoc = router.location() else { return }
+        HomeLocation.current = currentLoc.coordinate
+        Task {
+            await findHomePlace(near: currentLoc)
+        }
+    }
+    
+    @MainActor
+    private func findHomePlace(near location: CLLocation) async {
+        do {
+            let request = MKReverseGeocodingRequest(location: location)
+            guard let place = try await request?.mapItems.first else { return }
+            
+            let newHome = PlaceModel(item: place)
+            newHome.placeId = PlaceIDs.home
+            
+            saveHomePlace(newHome)
+        } catch {
+            print("Reverse geocoding error:", error)
+        }
+    }
+    
+    @MainActor
+    private func saveHomePlace(_ home: PlaceModel) {
+        do {
+            let id = PlaceIDs.home
+            var descriptor = FetchDescriptor<PlaceModel>(
+                predicate: #Predicate { $0.placeId == id }
+            )
+            descriptor.fetchLimit = 1
+
+            if let existing = try modelContext.fetch(descriptor).first {
+                existing.name = home.name
+                existing.fullAddress = home.fullAddress
+                existing.shortAddress = home.shortAddress
+                existing.phone = home.phone
+                existing.lat = home.lat
+                existing.lon = home.lon
+                existing.isFavorite = false
+                homePlace = existing
+            } else {
+                modelContext.insert(home)
+                homePlace = home
+            }
+            
+            try modelContext.save()
+        } catch {
+            print("Saving home place error:", error)
+        }
+    }
+    
 }

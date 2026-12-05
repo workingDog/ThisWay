@@ -85,10 +85,13 @@
         }
       }
     },
+    "Home" : {
+
+    },
     "Hybrid" : {
 
     },
-    "Map type" : {
+    "Map types" : {
 
     },
     "Name" : {
@@ -146,7 +149,7 @@
     "places" : {
 
     },
-    "Point of Interest" : {
+    "Points of Interest" : {
 
     },
     "Satellite" : {
