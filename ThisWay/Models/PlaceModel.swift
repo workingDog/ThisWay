@@ -8,7 +8,6 @@ import SwiftUI
 import SwiftData
 import MapKit
 
-
 // helper to the UI
 @Observable
 final class PlaceUIState {
