@@ -18,8 +18,7 @@ struct PlaceRow: View {
         HStack(spacing: 8) {
             Button(action: onSelect) {
                 VStack(alignment: .leading, spacing: 5) {
-                    Text(place.name)
-                        .font(.headline)
+                    Text(place.name).font(.headline)
                     Text(place.fullAddress)
                     Text(router.crowDistance(place: place))
                 }

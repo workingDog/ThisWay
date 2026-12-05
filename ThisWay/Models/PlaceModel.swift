@@ -9,6 +9,12 @@ import SwiftData
 import MapKit
 
 
+// helper to the UI
+@Observable
+final class PlaceUIState {
+    var showPopup = false
+}
+
 @Model
 final class PlaceModel {
     var placeId: UUID
@@ -25,7 +31,14 @@ final class PlaceModel {
 
     @Attribute(.codable) var itemId: String?
     
-    var showPopup: Bool = false  // for the UI only
+    // for the UI only, will not be stored in SwiftData
+    @Transient var ui = PlaceUIState()
+    
+    // will update the UI when changed
+    var showPopup: Bool {
+        get { ui.showPopup }
+        set { ui.showPopup = newValue }
+    }
     
     init(placeid: UUID, name: String, note: String, fullAddress: String, shortAddress: String, phone: String, lat: Double, lon: Double, itemId: String?, isFavorite: Bool) {
         self.placeId = placeid

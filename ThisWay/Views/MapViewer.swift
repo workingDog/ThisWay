@@ -20,6 +20,7 @@ struct MapViewer: View {
     @State private var voiceNavi = VoiceNavigator()
     @State private var speechOn: Bool = false
     @State private var showHome: Bool = false
+    @State private var addPin: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
     
@@ -154,6 +155,14 @@ struct MapViewer: View {
                           : "location.circle")
                 }
             }
+//            ToolbarItem(placement: .automatic) {
+//                Button {
+//                    addPin.toggle()
+//                } label: {
+//                    Image(systemName: addPin ? "mappin" : "mappin.slash")
+//                }
+//                .tint(addPin ? .accentColor : .primary)
+//            }
             ToolbarItem(placement: .automatic) {
                 Button {
                     showHome.toggle()
