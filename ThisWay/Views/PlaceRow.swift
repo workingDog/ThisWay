@@ -63,12 +63,40 @@ struct EditPlaceView: View {
                 AppBackground().ignoresSafeArea()
                 
                 Form {
-                    TextField("Name", text: $place.name)
-                    TextField("Full address", text: $place.fullAddress)
-                    TextField("Short address", text: $place.shortAddress)
-                    TextField("Phone", text: $place.phone)
-                    TextField("Note", text: $place.note, axis: .vertical).lineLimit(4...6)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Name")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.accentColor)
+                        TextField("Enter name", text: $place.name)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Full address")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.accentColor)
+                        TextField("Enter full address", text: $place.fullAddress)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Short address")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.accentColor)
+                        TextField("Enter short address", text: $place.shortAddress)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Phone")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.accentColor)
+                        TextField("Enter phone number", text: $place.phone)
+                            .keyboardType(.phonePad)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Note")
+                            .font(.subheadline)
+                            .foregroundStyle(Color.accentColor)
+                        TextField("Enter note", text: $place.note, axis: .vertical)
+                            .lineLimit(4...6)
+                    }
                 }
+                
                 .padding(5)
                 .navigationTitle("Edit Place")
                 .toolbar {

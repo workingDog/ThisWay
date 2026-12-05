@@ -33,6 +33,21 @@
     "Edit Place" : {
 
     },
+    "Enter full address" : {
+
+    },
+    "Enter name" : {
+
+    },
+    "Enter note" : {
+
+    },
+    "Enter phone number" : {
+
+    },
+    "Enter short address" : {
+
+    },
     "Full address" : {
 
     },
@@ -116,7 +131,13 @@
     "Note" : {
 
     },
+    "OK" : {
+
+    },
     "Paste coordinates" : {
+
+    },
+    "Paste Coordinates" : {
 
     },
     "Phone" : {
