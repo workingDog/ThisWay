@@ -31,7 +31,9 @@ From the **bottom toolbar** , select the transport mode, **walking, driving or c
 <p float="left">
   <img src="Pictures/s1.png" width="200" height="400" />
   <img src="Pictures/s2.png" width="200" height="400" />
-  <img src="Pictures/s3.png" width="200" height="400" /> 
+  <img src="Pictures/s3.png" width="200" height="400" />
+  <img src="Pictures/s4.png" width="200" height="400" /> 
+  <img src="Pictures/s5.png" width="200" height="400" />  
 </p>
 
 
