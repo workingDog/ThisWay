@@ -24,6 +24,7 @@ struct MapViewer: View {
     @State private var speechOn: Bool = false
     @State private var showHome: Bool = false
     @State private var isDragging: Bool = false
+    @State private var isAdding: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
     
@@ -103,9 +104,22 @@ struct MapViewer: View {
                         }
 
                     }
+                    // dismiss the popup
                     .simultaneousGesture(TapGesture().onEnded {
                         place.showPopup = false
                     })
+                    // add a new place
+                    .simultaneousGesture(SpatialTapGesture()
+                        .onEnded { event in
+                            if let location = reader.convert(event.location, from: .local), isAdding {
+                                place.lat = location.latitude
+                                place.lon = location.longitude
+                                // change the placeId, not empty anymore
+                                place.placeId = UUID()
+                                doRoutePlanning()
+                            }
+                        })
+                    // drag the place 
                     .simultaneousGesture(
                         isDragging
                         ? DragGesture()
@@ -153,12 +167,19 @@ struct MapViewer: View {
                 .frame(width: 200)
             }
             ToolbarItem(placement: .automatic) {
-                Button {
-                    isDragging.toggle()
-                } label: {
-                    Image(systemName: isDragging ? "mappin.and.ellipse" : "map")
+                if place.isEmptyPlace {
+                    Button {
+                        isAdding.toggle()
+                    } label: {
+                        Image(systemName: isAdding ? "mappin.and.ellipse" : "map")
+                    }.tint(isAdding ? .red : .primary)
+                } else {
+                    Button {
+                        isDragging.toggle()
+                    } label: {
+                        Image(systemName: isDragging ? "mappin.and.ellipse" : "map")
+                    }.tint(isDragging ? .red : .primary)
                 }
-                .tint(isDragging ? .red : .primary)
             }
             ToolbarItem(placement: .automatic) {
                 Button {
