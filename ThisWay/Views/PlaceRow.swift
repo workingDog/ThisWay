@@ -9,10 +9,17 @@ import SwiftUI
 
 struct PlaceRow: View {
     @Environment(RouteManager.self) private var router
+    @Environment(SearchManager.self) var searcher
     @State private var showEdit = false
 
     let place: PlaceModel
     let onSelect: () -> Void
+    
+    var comment: String {
+       router.crowDistanceDouble(place: place) > searcher.searchRange
+        ? " (too far)"
+        : ""
+    }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -20,7 +27,7 @@ struct PlaceRow: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(place.name).font(.headline)
                     Text(place.fullAddress)
-                    Text(router.crowDistance(place: place))
+                    Text(router.crowDistance(place: place) + comment)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
