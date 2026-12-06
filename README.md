@@ -11,17 +11,17 @@ Work in progress.
 
 Search for a place in the search field, then tap a place to see it on the map together with its walking, driving or cycling path.
 
-Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text.
+Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text. Tap the \*\*plus\*\* button to add a new place.
 
-To view the map without a chosen place, tap the **map** icon.
+To view the map without any place, tap the **map** icon.
 
-Open Settings using the **gear** icon to set various settings. This includes adjusting the search radius. Note that searches for places, and set destinations that are further than the search radius, are ignored and not displayed on the map.
+Open the settings using the **gear** icon to set various values. This includes adjusting the search radius. Note that searches for places, and set destinations that are further than the search radius, are ignored and not displayed on the map.
 
 Tap the **home** icon on the map panel to view the route back home.
 
 Turn on the **speaker** to hear directions.
 
-Tap the destination **mappin** to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off. 
+Tap the destination **mappin** to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off.
 
 Similarly, tap the **binoculars** icon to explore the area around your destination. 
 
