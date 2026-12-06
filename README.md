@@ -11,7 +11,7 @@ Work in progress.
 
 Search for a place in the search field, then tap a place to see it on the map together with its walking, driving or cycling path.
 
-Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text. Tap the \*\*plus\*\* button to add a new place.
+Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text. Tap the **plus** button to add a new place.
 
 To view the map without any place, tap the **map** icon.
 
