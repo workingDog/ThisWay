@@ -12,8 +12,11 @@ import MapKit
 
 
 struct FavoritesView: View {
-    @Binding var path: [NavDestination]
     @Environment(\.modelContext) private var modelContext
+    
+    @Binding var path: [NavDestination]
+    
+    @State private var addPlace: Bool = false
     
     @Query private var places: [PlaceModel]
     
@@ -48,8 +51,20 @@ struct FavoritesView: View {
                     }
                 }
             }
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    addPlace.toggle()
+                } label: {
+                    Image(systemName: "plus.circle").font(.title2)
+                }
+                .buttonStyle(.plain)
+                .tint(addPlace ? .accentColor : .primary)
+            }
         }
-        
+        .fullScreenCover(isPresented: $addPlace) {
+            let place = PlaceModel(id: UUID())
+            EditPlaceView(place: place, isAdding: true)
+        }
     }
     
     private func deletePlaces(at offsets: IndexSet) {
@@ -97,5 +112,5 @@ struct FavoritesView: View {
         }
         return nil
     }
-    
+
 }

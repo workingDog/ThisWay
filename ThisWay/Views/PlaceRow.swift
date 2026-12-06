@@ -46,67 +46,8 @@ struct PlaceRow: View {
                         .stroke(Color.blue.opacity(0.4), lineWidth: 1)
                 }
         }
-        .sheet(isPresented: $showEdit) {
-            EditPlaceView(place: place)
-                .presentationDetents([.medium])
-        }
-    }
-}
-
-struct EditPlaceView: View {
-    @Environment(\.dismiss) private var dismiss
-    @Bindable var place: PlaceModel
-
-    var body: some View {
-        NavigationStack {
-            ZStack(alignment: .topLeading) {
-                AppBackground().ignoresSafeArea()
-                
-                Form {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Name")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.accentColor)
-                        TextField("Enter name", text: $place.name)
-                    }
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Full address")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.accentColor)
-                        TextField("Enter full address", text: $place.fullAddress)
-                    }
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Short address")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.accentColor)
-                        TextField("Enter short address", text: $place.shortAddress)
-                    }
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Phone")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.accentColor)
-                        TextField("Enter phone number", text: $place.phone)
-                            .keyboardType(.phonePad)
-                    }
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Note")
-                            .font(.subheadline)
-                            .foregroundStyle(Color.accentColor)
-                        TextField("Enter note", text: $place.note, axis: .vertical)
-                            .lineLimit(4...6)
-                    }
-                }
-                
-                .padding(5)
-                .navigationTitle("Edit Place")
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") {
-                            dismiss()
-                        }
-                    }
-                }
-            }
+        .fullScreenCover(isPresented: $showEdit) {
+            EditPlaceView(place: place, isAdding: false)
         }
     }
 }

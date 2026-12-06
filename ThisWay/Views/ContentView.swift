@@ -77,7 +77,7 @@ struct ContentView: View {
                     }
                     ToolbarItem(placement: .automatic) {
                         Button {
-                            path.append(.map(place: PlaceModel()))
+                            path.append(.map(place: PlaceModel(id: PlaceIDs.empty)))
                         } label: {
                             Image(systemName: "map")
                         }

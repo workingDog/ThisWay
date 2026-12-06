@@ -7,6 +7,9 @@
     "%lld km" : {
 
     },
+    "Add place" : {
+
+    },
     "ARRIVED" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27,10 +30,13 @@
     "Cancel" : {
 
     },
+    "Coordinates" : {
+
+    },
     "Done" : {
 
     },
-    "Edit Place" : {
+    "Edit place" : {
 
     },
     "Enter full address" : {
@@ -89,6 +95,15 @@
 
     },
     "Hybrid" : {
+
+    },
+    "Latitude" : {
+
+    },
+    "Latitude: −90 to 90. Longitude: −180 to 180." : {
+
+    },
+    "Longitude" : {
 
     },
     "Map types" : {
@@ -153,6 +168,9 @@
 
     },
     "Satellite" : {
+
+    },
+    "Save" : {
 
     },
     "Search distance %lld km" : {

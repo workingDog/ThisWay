@@ -79,8 +79,8 @@ final class PlaceModel {
         self.createdAt = .now
     }
     
-    init() {
-        self.placeId = PlaceIDs.empty
+    init(id: UUID) {
+        self.placeId = id
         self.name = "no name"
         self.note = ""
         self.fullAddress = "no address"

@@ -42,23 +42,23 @@ struct ThisWayApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .onOpenURL { url in
-                    print("----> url: \(url)")
-                    
-                    guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
-                          let query = components.queryItems?.first(where: { $0.name == "query" })?.value
-                            else { return }
-                    
-                    let coord = query.split(separator: ",")
-                    
-                    guard coord.count == 2,
-                          let latitude = Double(coord[0]),
-                          let longitude = Double(coord[1]) else {
-                        return
-                    }
-                    print("----> url coord: \(coord)")
-                    // Use CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-                }
+//                .onOpenURL { url in
+//                    print("----> url: \(url)")
+//                    
+//                    guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+//                          let query = components.queryItems?.first(where: { $0.name == "query" })?.value
+//                            else { return }
+//                    
+//                    let coord = query.split(separator: ",")
+//                    
+//                    guard coord.count == 2,
+//                          let latitude = Double(coord[0]),
+//                          let longitude = Double(coord[1]) else {
+//                        return
+//                    }
+//                    print("----> url coord: \(coord)")
+//                    // Use CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+//                }
         }
         .modelContainer(sharedModelContainer)
     }
