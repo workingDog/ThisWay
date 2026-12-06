@@ -13,6 +13,7 @@ import CoreLocation
 struct MapViewer: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(RouteManager.self) var router
+    @Environment(SearchManager.self) var searcher
     
     let place: PlaceModel
     @Binding var path: [NavDestination]
@@ -34,10 +35,10 @@ struct MapViewer: View {
     
     var mapStyle: MapStyle {
         switch(mapType) {
-            case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
-            case 1: .hybrid(pointsOfInterest: showPOI ? .all : .excludingAll)
-            case 2: .imagery(elevation: .realistic)
-            default: .standard(elevation: .automatic, pointsOfInterest: .excludingAll)
+        case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
+        case 1: .hybrid(pointsOfInterest: showPOI ? .all : .excludingAll)
+        case 2: .imagery(elevation: .realistic)
+        default: .standard(elevation: .automatic, pointsOfInterest: .excludingAll)
         }
     }
     
@@ -59,7 +60,7 @@ struct MapViewer: View {
                 }
                 Map(position: $cameraPosition) {
                     
-              //      UserAnnotation()
+                    //      UserAnnotation()
                     
                     // the path from user to destination
                     MapPolyline(router.route.polyline)
@@ -68,7 +69,7 @@ struct MapViewer: View {
                             dash: router.transportMode == MKDirectionsTransportType.walking.rawValue ? [1, 10] : [])
                         )
                         .mapOverlayLevel(level: .aboveLabels)
-
+                    
                     // user location
                     if let location = router.locator.location {
                         Annotation("", coordinate: location.coordinate) {
@@ -79,7 +80,7 @@ struct MapViewer: View {
                     // destination place
                     if router.route.polyline.pointCount > 0 {
                         let lastPoint = router.route.polyline.points()[router.route.polyline.pointCount - 1]
-
+                        
                         Annotation("", coordinate: lastPoint.coordinate) {
                             if place.showPopup {
                                 DestinationPopup(place: place)
@@ -101,6 +102,7 @@ struct MapViewer: View {
                             }
                         }
                     }
+                    
                 }
                 .simultaneousGesture(TapGesture().onEnded {
                     place.showPopup = false
@@ -205,9 +207,12 @@ struct MapViewer: View {
     
     private func doRoutePlanning() {
         router.reset()
-        router.tgtLocation = place.location
-        router.getRoute()
-        updateCameraHeading()
+        // don't calculate the route to the destination if it is too far
+        if router.crowDistanceDouble(place: place) <= searcher.searchRange {
+            router.tgtLocation = place.location
+            router.getRoute()
+            updateCameraHeading()
+        }
     }
     
     private func handleVoiceNavigation(_ location: CLLocation) {
@@ -279,13 +284,13 @@ struct MapViewer: View {
             print(error)
         }
     }
-
+    
     private func modeIcon() -> Image {
         switch router.transportMode {
-            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
-            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
-            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
-            default: Image(systemName: "figure.walk")
+        case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
+        case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
+        case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
+        default: Image(systemName: "figure.walk")
         }
     }
     
