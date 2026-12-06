@@ -197,19 +197,17 @@ struct MapViewer: View {
             handleVoiceNavigation(userPos)
         }
         .task {
+            print("---> place: \(place.name) \(place.lat) \(place.lon)")
             doRoutePlanning()
         }
         .lookAroundViewer(isPresented: $looker.showingLookAround, initialScene: looker.scene)
     }
     
     private func doRoutePlanning() {
-        if place.isEmptyPlace {
-            router.reset()
-        } else {
-            router.tgtLocation = place.location
-            router.getRoute()
-            updateCameraHeading()
-        }
+        router.reset()
+        router.tgtLocation = place.location
+        router.getRoute()
+        updateCameraHeading()
     }
     
     private func handleVoiceNavigation(_ location: CLLocation) {
