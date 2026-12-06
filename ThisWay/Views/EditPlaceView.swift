@@ -46,9 +46,7 @@ struct EditPlaceView: View {
                             TextField("Longitude", value: $place.lon, format: .number)
                                 .keyboardType(.decimalPad)
                         } header: {
-                            Text("Coordinates")
-                        } footer: {
-                            Text("Latitude: −90 to 90. Longitude: −180 to 180.")
+                            Text("Latitude: −90 to 90. Longitude: −180 to 180.").foregroundStyle(Color.accentColor)
                         }
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Name")

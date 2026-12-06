@@ -30,9 +30,6 @@
     "Cancel" : {
 
     },
-    "Coordinates" : {
-
-    },
     "Done" : {
 
     },
@@ -172,17 +169,6 @@
     },
     "Save" : {
 
-    },
-    "Search distance %lld km" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "検索距離 %lld km"
-          }
-        }
-      }
     },
     "Search for a place" : {
 
