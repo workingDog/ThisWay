@@ -19,26 +19,27 @@ struct MapViewer: View {
     @Binding var path: [NavDestination]
     
     @State private var voiceNavi = VoiceNavigator()
+    @State private var looker = LookAroundSupport()
+    
     @State private var speechOn: Bool = false
     @State private var showHome: Bool = false
+    @State private var isDragging: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
     
     @State private var lastNavHeading: Double?
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
-    
-    @State private var looker = LookAroundSupport()
-    
+
     @AppStorage("storedMapStyle") private var mapType = 0
     @AppStorage("showPOI") private var showPOI: Bool = false
     
     var mapStyle: MapStyle {
         switch(mapType) {
-        case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
-        case 1: .hybrid(pointsOfInterest: showPOI ? .all : .excludingAll)
-        case 2: .imagery(elevation: .realistic)
-        default: .standard(elevation: .automatic, pointsOfInterest: .excludingAll)
+            case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
+            case 1: .hybrid(pointsOfInterest: showPOI ? .all : .excludingAll)
+            case 2: .imagery(elevation: .realistic)
+            default: .standard(elevation: .automatic, pointsOfInterest: .excludingAll)
         }
     }
     
@@ -58,60 +59,72 @@ struct MapViewer: View {
                         Spacer()
                     }
                 }
-                Map(position: $cameraPosition) {
-                    
-                    //      UserAnnotation()
-                    
-                    // the path from user to destination
-                    MapPolyline(router.route.polyline)
-                        .stroke(Color.blue, style: StrokeStyle(
-                            lineWidth: 5, lineCap: .round,
-                            dash: router.transportMode == MKDirectionsTransportType.walking.rawValue ? [1, 10] : [])
-                        )
-                        .mapOverlayLevel(level: .aboveLabels)
-                    
-                    // user location
-                    if let location = router.locator.location {
-                        Annotation("", coordinate: location.coordinate) {
-                            PulsingMarker().frame(width: 30, height: 30)
-                        }
-                    }
-                    
-                    // destination place
-                    if router.route.polyline.pointCount > 0 {
-                        let lastPoint = router.route.polyline.points()[router.route.polyline.pointCount - 1]
+                
+                MapReader { reader in
+                    Map(position: $cameraPosition, interactionModes: isDragging ? [] : .all) {
+
+                        // the path from user to the place
+                        MapPolyline(router.route.polyline)
+                            .stroke(Color.blue, style: StrokeStyle(
+                                lineWidth: 5, lineCap: .round,
+                                dash: router.transportMode == MKDirectionsTransportType.walking.rawValue ? [1, 10] : [])
+                            )
+                            .mapOverlayLevel(level: .aboveLabels)
                         
-                        Annotation("", coordinate: lastPoint.coordinate) {
-                            if place.showPopup {
-                                DestinationPopup(place: place)
-                                    .environment(router)
-                                    .environment(looker)
-                                    .background(.regularMaterial)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                                    .shadow(radius: 4)
-                                    .contentShape(Rectangle())
-                            } else {
-                                Image(systemName: "mappin.and.ellipse")
-                                    .resizable()
-                                    .symbolRenderingMode(.palette)
-                                    .foregroundStyle(.red, .red)
-                                    .font(.title)
-                                    .onTapGesture {
-                                        place.showPopup = true
-                                    }
+                        // user location
+                        if let location = router.locator.location {
+                            Annotation("", coordinate: location.coordinate) {
+                                PulsingMarker().frame(width: 30, height: 30)
                             }
                         }
+                        
+                        // place location
+                        if !place.isEmptyPlace {
+                            Annotation("", coordinate: place.coordinates) {
+                                if place.showPopup {
+                                    DestinationPopup(place: place)
+                                        .environment(router)
+                                        .environment(looker)
+                                        .background(.regularMaterial)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                                        .shadow(radius: 4)
+                                        .contentShape(Rectangle())
+                                } else {
+                                    Image(systemName: "mappin.and.ellipse")
+                                        .resizable()
+                                        .symbolRenderingMode(.palette)
+                                        .foregroundStyle(.red, .red)
+                                        .font(.title)
+                                        .onTapGesture {
+                                            place.showPopup = true
+                                        }
+                                }
+                            }
+                        }
+
                     }
-                    
-                }
-                .simultaneousGesture(TapGesture().onEnded {
-                    place.showPopup = false
-                })
-                .mapStyle(mapStyle)
-                .mapControls {
-                    MapUserLocationButton()
-                    MapCompass()
-                    MapScaleView()
+                    .simultaneousGesture(TapGesture().onEnded {
+                        place.showPopup = false
+                    })
+                    .simultaneousGesture(
+                        isDragging
+                        ? DragGesture()
+                            .onChanged { drag in
+                                guard !place.isEmptyPlace,
+                                      let location = reader.convert(drag.location, from: .local)
+                                        else { return }
+                                place.lat = location.latitude
+                                place.lon = location.longitude
+                            }
+                            .onEnded { _ in
+                                doRoutePlanning()
+                            }
+                        : nil
+                    )
+                    .mapStyle(mapStyle)
+                    .mapControls {
+                        MapUserLocationButton()
+                    }
                 }
             }
         }
@@ -138,6 +151,14 @@ struct MapViewer: View {
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 200)
+            }
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    isDragging.toggle()
+                } label: {
+                    Image(systemName: isDragging ? "mappin.and.ellipse" : "map")
+                }
+                .tint(isDragging ? .red : .primary)
             }
             ToolbarItem(placement: .automatic) {
                 Button {
@@ -287,10 +308,10 @@ struct MapViewer: View {
     
     private func modeIcon() -> Image {
         switch router.transportMode {
-        case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
-        case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
-        case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
-        default: Image(systemName: "figure.walk")
+            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
+            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
+            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
+            default: Image(systemName: "figure.walk")
         }
     }
     
