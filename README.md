@@ -15,7 +15,7 @@ Tap the green **heart** to browse your **favorite** places and display one on th
 
 To view the map without a chosen place, tap the **map** icon.
 
-Open Settings using the **gear** icon to set your current location as Home. You can also adjust the search radius in kilometers.
+Open Settings using the **gear** icon to set various settings. This includes adjusting the search radius. Note that searches for places, and set destinations that are further than the search radius, are ignored and not displayed on the map.
 
 Tap the **home** icon on the map panel to view the route back home.
 
