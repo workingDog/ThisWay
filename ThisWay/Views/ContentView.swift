@@ -22,11 +22,12 @@ struct ContentView: View {
     
     @State private var router = RouteManager()
     @State private var searcher = SearchManager()
+    @State private var speech = SpeechManager()
     
     @State private var query = ""
     @State private var searchTask: Task<Void, Never>?
     @State private var path: [NavDestination] = []
-    
+
     
     var body: some View {
         NavigationStack(path: $path) {
@@ -83,6 +84,16 @@ struct ContentView: View {
                         }
                     }
                     ToolbarItem(placement: .automatic) {
+#if !targetEnvironment(macCatalyst)
+                        Button {
+                            speech.toggle()
+                        } label: {
+                            Image(systemName: speech.isListening ? "mic.fill" : "mic")
+                                .foregroundStyle(speech.isListening ? .red : .primary)
+                        }
+#endif
+                    }
+                    ToolbarItem(placement: .automatic) {
                         Button {
                             path.append(.settings)
                         } label: {
@@ -124,7 +135,12 @@ struct ContentView: View {
         .task {
             router.locator.requestPermissionAndLocation()
         }
+        .onChange(of: speech.transcript) {
+            query = speech.transcript
+        }
         .onChange(of: query) {
+            guard !speech.isListening else { return }
+            
             // cancel previous request immediately
             searchTask?.cancel()
             
@@ -150,4 +166,5 @@ struct ContentView: View {
         }
         
     }
+
 }

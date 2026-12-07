@@ -9,11 +9,38 @@ import AVFoundation
 import SwiftUI
 
 
+// helper
+struct VoiceManager {
+    let language = Locale.preferredLanguages.first ?? "en"
+    let session = AVAudioSession.sharedInstance()
+    
+    private let synthesizer = AVSpeechSynthesizer()
+    
+    init() {
+        do {
+            try session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+            try session.setActive(true)
+        } catch {
+            print(error)
+        }
+    }
+
+    func speak(_ text: String) {
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: language)
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate
+        utterance.pitchMultiplier = 1.0
+
+        synthesizer.speak(utterance)
+    }
+   
+}
+
 @Observable
 @MainActor
 final class VoiceNavigator {
 
-    let speechManager = SpeechManager()
+    let voiceManager = VoiceManager()
     
     let straightThreshold: Double = 10        // degrees
     let slightTurnThreshold: Double = 30      // degrees
@@ -33,7 +60,7 @@ final class VoiceNavigator {
         }
         lastAngle = angleNorm
         if let instruction = nextInstruction(angle: angleNorm, distance: distance) {
-            speechManager.speak(instruction.speechText)
+            voiceManager.speak(instruction.speechText)
         }
     }
 
