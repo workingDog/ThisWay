@@ -10,6 +10,7 @@ import SwiftUI
 struct PlaceRow: View {
     @Environment(RouteManager.self) private var router
     @Environment(SearchManager.self) var searcher
+    
     @State private var showEdit = false
 
     let place: PlaceModel

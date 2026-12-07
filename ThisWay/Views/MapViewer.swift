@@ -62,6 +62,7 @@ struct MapViewer: View {
                 }
                 
                 MapReader { reader in
+                    // disable the map interactions when dragging a place
                     Map(position: $cameraPosition, interactionModes: isDragging ? [] : .all) {
 
                         // the path from user to the place
@@ -249,7 +250,7 @@ struct MapViewer: View {
     
     private func doRoutePlanning() {
         router.reset()
-        // don't calculate the route to the destination if it is too far
+        // don't calculate the route to the place if it is too far
         if router.crowDistanceDouble(place: place) <= searcher.searchRange {
             router.tgtLocation = place.location
             router.getRoute()
@@ -307,24 +308,6 @@ struct MapViewer: View {
         )
         
         cameraPosition = .camera(newCamera)
-    }
-    
-    private func saveFavoriteChange() {
-        do {
-            if place.isFavorite && !place.isEmptyPlace {
-                let id = place.placeId
-                var descriptor = FetchDescriptor<PlaceModel>(
-                    predicate: #Predicate { $0.placeId == id }
-                )
-                descriptor.fetchLimit = 1
-                if try modelContext.fetch(descriptor).isEmpty {
-                    modelContext.insert(place)
-                }
-            }
-            try modelContext.save()
-        } catch {
-            print(error)
-        }
     }
     
     private func modeIcon() -> Image {

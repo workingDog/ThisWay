@@ -9,7 +9,7 @@ import SwiftData
 import MapKit
 
 
-// helper to the UI
+// helper for the UI to observe
 @Observable
 final class PlaceUIState {
     var showPopup = false

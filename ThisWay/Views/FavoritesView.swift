@@ -42,7 +42,7 @@ struct FavoritesView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 ClipboardView() { coord in
-                    // here only when coord is good
+                    // here only when coord is valid
                     Task {
                         if let pastePlace = await findPlace(coord: coord) {
                             pastePlace.isFavorite = true

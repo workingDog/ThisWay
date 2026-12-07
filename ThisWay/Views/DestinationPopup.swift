@@ -1,5 +1,5 @@
 //
-//  DestinationPanel.swift
+//  DestinationPopup.swift
 //  ThisWay
 //
 //  Created by Ringo Wathelet on 2026/12/04.
