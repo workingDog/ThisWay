@@ -1,21 +1,28 @@
 #  ThisWay
 
-A simple map app that helps you find your way with a large arrow pointing toward your chosen destination and a quick place search.
+A simple map app that helps you find your way with a large arrow pointing towards your chosen destination, along with quick place searches.
 
-This code experiment started with just displaying the arrow and walking path on the map. It now includes storing **favorites**, 
-walking, driving and cycling mode with more features to come. 
+This code experiment started with a simple idea: displaying an arrow and a walking route on a map. It has since evolved to include favorites, walking, driving and cycling modes, with more features to come.
 
-Work in progress. 
+
+### Work in progress
+
 
 ## How to use it
 
-Search for a place in the search field, then tap a place to see it on the map together with its walking, driving or cycling path. You can also **speak the search** you want by tapping the **microphone** icon, then tapping it again after you have finished speaking (only on real iOS devices).
+Search for a place using the search field, then tap a result to display it on the map along with its walking, driving or cycling route.
 
-Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text. Tap the **plus** button to add a new place.
+You can also **speak your search** term by tapping the **microphone** icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
 
-To view the map without any place, tap the **map** icon. While the map is showing, tap the **map** icon, it turns into a **mappin** icon. This allow to **add** a new place at the desired location. Tap the toolbar **mappin** again to resume normal map interaction. Once a place has been added (only one place can be added), the **mappin** serves as the dragging function of that place.
+Tap the **green heart** to browse your favorite places and display one on the map. Tap the **clipboard** icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the **plus** button to add a new place.
 
-Open the settings using the **gear** icon to set various values. This includes adjusting the search radius. Note that searches for places, and set destinations that are further than the search radius, are ignored and not displayed on the map.
+To view the map without a selected destination, tap the **map** icon. While the map is displayed, tap the **map** icon again to switch to a **mappin** icon. This allows you to add a new place at your desired location.
+
+Tap the toolbar **mappin** icon again to resume normal map interaction. Once a place has been added (only one place can be added at a time), the **mappin** icon also serves as the dragging function for repositioning that place.
+
+Open Settings using the **gear** icon to adjust various options, including the search radius.
+
+Note that places found through searches, as well as selected destinations, will be ignored and not displayed on the map if they are beyond the configured search radius.
 
 Tap the **home** icon on the map panel to view the route back home.
 
@@ -25,7 +32,7 @@ Tap the destination **mappin** to popup a dialogue. Then tap on the green **hear
 
 While the map is showing, tap the **map** icon, it turns into a **mappin** icon. This allow to drag the  place to a new location. Tap the toolbar **mappin** again to resume normal map interaction.
 
-Similarly, tap the **binoculars** icon to explore the area around your destination. 
+Similarly, tap the **binoculars** icon to explore the area around your destination using the map lookaround feature. 
 
 From the **bottom toolbar** , select the transport mode, **walking, driving or cycling**.
   
