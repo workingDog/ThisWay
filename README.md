@@ -13,7 +13,7 @@ Search for a place in the search field, then tap a place to see it on the map to
 
 Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text. Tap the **plus** button to add a new place.
 
-To view the map without any place, tap the **map** icon. While the map is showing, tap the **map** icon, it turns into a **mappin** icon. This allow to **add** a new place at the desired location. Tap the toolbar **mappin** again to resume normal map interaction.
+To view the map without any place, tap the **map** icon. While the map is showing, tap the **map** icon, it turns into a **mappin** icon. This allow to **add** a new place at the desired location. Tap the toolbar **mappin** again to resume normal map interaction. Once a place has been added (only one place can be added), the **mappin** serves as the dragging function of that place.
 
 Open the settings using the **gear** icon to set various values. This includes adjusting the search radius. Note that searches for places, and set destinations that are further than the search radius, are ignored and not displayed on the map.
 

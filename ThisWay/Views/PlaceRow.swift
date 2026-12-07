@@ -23,6 +23,16 @@ struct PlaceRow: View {
 
     var body: some View {
         HStack(spacing: 8) {
+            Button {
+                showEdit = true
+            } label: {
+                Image(systemName: "pencil.circle")
+                    .font(.title)
+                    .foregroundStyle(.blue)
+                    .padding(8)
+            }
+            .buttonStyle(.plain)
+            
             Button(action: onSelect) {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(place.name).font(.headline)
@@ -31,16 +41,6 @@ struct PlaceRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-
-            Button {
-                showEdit = true
-            } label: {
-                Image(systemName: "pencil.circle")
-                    .font(.title)
-                    .foregroundStyle(.blue)
-                    .padding(8)
             }
             .buttonStyle(.plain)
         }
