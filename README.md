@@ -9,7 +9,7 @@ Work in progress.
 
 ## How to use it
 
-Search for a place in the search field, then tap a place to see it on the map together with its walking, driving or cycling path.
+Search for a place in the search field, then tap a place to see it on the map together with its walking, driving or cycling path. You can also **speak the search** you want by tapping the **microphone** icon, then tapping it again after you have finished speaking (only on real iOS devices).
 
 Tap the green **heart** to browse your **favorite** places and display one on the map. Tap the **clipboard** icon to add a new favorite place from the clipboard "latitude,longitude" text. Tap the **plus** button to add a new place.
 
