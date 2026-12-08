@@ -55,7 +55,7 @@ struct MapViewer: View {
                 if !place.isEmptyPlace {
                     HStack {
                         Spacer()
-                        modeIcon()
+                        router.modeIcon()
                         Text(RouteManager.asString(router.remainingDistance))
                         Spacer()
                     }
@@ -155,6 +155,9 @@ struct MapViewer: View {
             }
             ToolbarItem(placement: .bottomBar) {
                 Picker("", selection: $router.transportMode) {
+                    Image(systemName: "location")
+                        .tag(MKDirectionsTransportType.any.rawValue)
+                    
                     Image(systemName: "figure.walk")
                         .tag(MKDirectionsTransportType.walking.rawValue)
                     
@@ -165,7 +168,7 @@ struct MapViewer: View {
                         .tag(MKDirectionsTransportType.cycling.rawValue)
                 }
                 .pickerStyle(.segmented)
-                .frame(width: 200)
+                .frame(width: 240)
             }
             ToolbarItem(placement: .automatic) {
                 if place.isEmptyPlace {
@@ -308,15 +311,6 @@ struct MapViewer: View {
         )
         
         cameraPosition = .camera(newCamera)
-    }
-    
-    private func modeIcon() -> Image {
-        switch router.transportMode {
-            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
-            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
-            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
-            default: Image(systemName: "figure.walk")
-        }
     }
     
 }

@@ -24,7 +24,7 @@ struct DestinationPopup: View {
             VStack(alignment: .leading, spacing: 5) {
                 
                 HStack {
-                    modeIcon()
+                    router.modeIcon()
                     Text(RouteManager.asString(router.remainingDistance))
                     Spacer()
                     LookAroundButton(coordinate: place.coordinates)
@@ -68,15 +68,6 @@ struct DestinationPopup: View {
             print(error)
         }
     }
-    
-    private func modeIcon() -> Image {
-        switch router.transportMode {
-            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
-            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
-            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
-            default: Image(systemName: "figure.walk")
-        }
-    }
-    
+ 
 }
 

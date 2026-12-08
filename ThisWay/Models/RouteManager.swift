@@ -28,7 +28,7 @@ final class RouteManager {
     
     init() { }
     
-    public func reset() {
+    func reset() {
         tgtLocation = nil
         route = MKRoute()
         routeBearing = .zero
@@ -64,6 +64,9 @@ final class RouteManager {
     }
     
     func getRoute() {
+        // any means no path
+        if transportMode == MKDirectionsTransportType.any.rawValue { return }
+        
         if let userLoc = locator.location, let tgtLoc = tgtLocation {
             
             let source = MKMapItem.forCurrentLocation() // more precise
@@ -189,6 +192,16 @@ final class RouteManager {
             return userPos.distance(from: place.location)
         }
         return 0.0
+    }
+    
+    func modeIcon() -> Image {
+        switch transportMode {
+            case MKDirectionsTransportType.any.rawValue: Image(systemName: "location")
+            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
+            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
+            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
+            default: Image(systemName: "location")
+        }
     }
     
 }
