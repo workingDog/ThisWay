@@ -84,7 +84,7 @@ struct MapViewer: View {
                         }
                         
                         // place location
-                        if !place.isEmptyPlace {
+                        if !place.isEmptyPlace && !place.isHomePlace {
                             Annotation("", coordinate: place.coordinates) {
                                 if place.showPopup {
                                     DestinationPopup(place: place)
@@ -219,6 +219,9 @@ struct MapViewer: View {
             ToolbarItem(placement: .automatic) {
                 Button {
                     showHome.toggle()
+                    if !showHome {
+                        router.transportMode = MKDirectionsTransportType.any.rawValue
+                    }
                     doRoutePlanning()
                 } label: {
                     Image(systemName: showHome ? "house.fill" : "house.slash.fill")
@@ -260,6 +263,14 @@ struct MapViewer: View {
                 print("---> NO homePlace")
             }
             print("---> place: \(place.name) \(place.lat) \(place.lon)")
+            
+            // if the selected place is home
+            if place.isHomePlace {
+                // change it to an emptyPlace, homePlace will be used instead
+                place.placeId = PlaceIDs.empty
+                // show it as homePlace
+                showHome = true
+            }
             
             doRoutePlanning()
         }

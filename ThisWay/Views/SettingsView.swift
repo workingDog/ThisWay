@@ -115,10 +115,6 @@ struct SettingsView: View {
             
             let newHome = PlaceModel(item: place)
             newHome.placeId = PlaceIDs.home
-            
-            // for testing
-//            newHome.lat = newHome.lat + 0.002
-//            newHome.lon = newHome.lon + 0.002
 
             saveHomePlace(newHome)
         } catch {
@@ -142,7 +138,7 @@ struct SettingsView: View {
                 existing.phone = home.phone
                 existing.lat = home.lat
                 existing.lon = home.lon
-                existing.isFavorite = false
+                existing.isFavorite = home.isFavorite
                 homePlace = existing
             } else {
                 modelContext.insert(home)

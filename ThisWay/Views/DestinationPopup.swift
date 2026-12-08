@@ -16,7 +16,7 @@ struct DestinationPopup: View {
     @Environment(LookAroundSupport.self) var looker
     
     let place: PlaceModel
-
+    
     var body: some View {
         ZStack(alignment: .topLeading) {
             AppBackground().ignoresSafeArea()
@@ -29,13 +29,13 @@ struct DestinationPopup: View {
                     Spacer()
                     LookAroundButton(coordinate: place.coordinates)
                 }.padding(5)
-
+                
                 Text(place.shortAddress)
                     .bold()
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .padding(5)
-
+                
                 Button {
                     place.isFavorite.toggle()
                     saveFavoriteChange()
@@ -44,7 +44,7 @@ struct DestinationPopup: View {
                 }
                 .tint(.green)
                 .padding(5)
- 
+                
             }
             .frame(width: 250)
             .environment(looker)
@@ -68,6 +68,6 @@ struct DestinationPopup: View {
             print(error)
         }
     }
- 
+    
 }
 

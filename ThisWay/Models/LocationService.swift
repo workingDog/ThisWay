@@ -37,18 +37,18 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     
     func requestPermissionAndLocation() {
         switch manager.authorizationStatus {
-        case .notDetermined:
-            print(".notDetermined")
-            manager.requestWhenInUseAuthorization()
-            
-        case .authorizedWhenInUse, .authorizedAlways:
-            print(".authorizedWhenInUse, .authorizedAlways")
-            manager.requestLocation()
-            
-        case .denied, .restricted:
-            print(".denied, .restricted  permissionDenied")
-            
-        @unknown default: break
+            case .notDetermined:
+                print(".notDetermined")
+                manager.requestWhenInUseAuthorization()
+                
+            case .authorizedWhenInUse, .authorizedAlways:
+                print(".authorizedWhenInUse, .authorizedAlways")
+                manager.requestLocation()
+                
+            case .denied, .restricted:
+                print(".denied, .restricted  permissionDenied")
+                
+            @unknown default: break
         }
     }
     

@@ -36,6 +36,9 @@ struct PlaceRow: View {
             
             Button(action: onSelect) {
                 VStack(alignment: .leading, spacing: 5) {
+                    if place.isHomePlace {
+                        Image(systemName: "house.fill").foregroundStyle(.red, .red).font(.title3)
+                    }
                     Text(place.name).font(.headline)
                     Text(place.fullAddress)
                     Text(router.crowDistance(place: place) + comment)
