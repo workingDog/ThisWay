@@ -31,10 +31,13 @@ struct MapViewer: View {
     @State private var lastNavHeading: Double?
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
+    @State private var homePlace = PlaceModel(id: PlaceIDs.home)
+    
+    @Query private var places: [PlaceModel]
 
     @AppStorage("storedMapStyle") private var mapType = 0
     @AppStorage("showPOI") private var showPOI: Bool = false
-    
+
     var mapStyle: MapStyle {
         switch(mapType) {
             case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
@@ -64,7 +67,7 @@ struct MapViewer: View {
                 MapReader { reader in
                     // disable the map interactions when dragging a place
                     Map(position: $cameraPosition, interactionModes: isDragging ? [] : .all) {
-
+                        
                         // the path from user to the place
                         MapPolyline(router.route.polyline)
                             .stroke(Color.blue, style: StrokeStyle(
@@ -101,6 +104,15 @@ struct MapViewer: View {
                                             place.showPopup = true
                                         }
                                 }
+                            }
+                        }
+                        
+                        // home location
+                        if showHome {
+                            Annotation("", coordinate: homePlace.coordinates) {
+                                Image(systemName: "house.fill")
+                                    .foregroundStyle(.red, .red)
+                                    .font(.title)
                             }
                         }
 
@@ -207,15 +219,7 @@ struct MapViewer: View {
             ToolbarItem(placement: .automatic) {
                 Button {
                     showHome.toggle()
-                    if showHome {
-                        if let home = HomeLocation.current {
-                            let location = CLLocation(latitude: home.latitude, longitude: home.longitude)
-                            router.tgtLocation = location
-                            router.getRoute()
-                        }
-                    } else {
-                        doRoutePlanning()
-                    }
+                    doRoutePlanning()
                 } label: {
                     Image(systemName: showHome ? "house.fill" : "house.slash.fill")
                 }
@@ -245,7 +249,18 @@ struct MapViewer: View {
             handleVoiceNavigation(userPos)
         }
         .task {
+            if let currentLoc = router.location() {
+                print("---> current: \(currentLoc.coordinate.latitude) \(currentLoc.coordinate.longitude)")
+            }
+
+            if let home = places.first(where: { $0.isHomePlace }) {
+                homePlace = home
+                print("---> homePlace: \(homePlace.name) \(homePlace.lat) \(homePlace.lon)")
+            } else {
+                print("---> NO homePlace")
+            }
             print("---> place: \(place.name) \(place.lat) \(place.lon)")
+            
             doRoutePlanning()
         }
         .lookAroundViewer(isPresented: $looker.showingLookAround, initialScene: looker.scene)
@@ -253,12 +268,13 @@ struct MapViewer: View {
     
     private func doRoutePlanning() {
         router.reset()
-        // don't calculate the route to the place if it is too far
-        if router.crowDistanceDouble(place: place) <= searcher.searchRange {
-            router.tgtLocation = place.location
-            router.getRoute()
-            updateCameraHeading()
+        let thePlace = showHome ? homePlace : place
+        // don't calculate the route to thePlace if it is too far
+        if router.crowDistanceDouble(place: thePlace) <= searcher.searchRange {
+            router.tgtLocation = thePlace.location
         }
+        router.getRoute()
+        updateCameraHeading()
     }
     
     private func handleVoiceNavigation(_ location: CLLocation) {

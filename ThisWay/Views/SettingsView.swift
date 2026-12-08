@@ -82,13 +82,13 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.bordered)
                     
-                    if let home = homePlace {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("Home")
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Home is: ")
+                        if let home = homePlace {
                             Text(home.name)
                         }
                     }
-                    
+                
                     Spacer()
                 }
             }
@@ -102,7 +102,6 @@ struct SettingsView: View {
     
     private func setHomePlace() {
         guard let currentLoc = router.location() else { return }
-        HomeLocation.current = currentLoc.coordinate
         Task {
             await makeHomePlace(near: currentLoc)
         }
@@ -117,6 +116,10 @@ struct SettingsView: View {
             let newHome = PlaceModel(item: place)
             newHome.placeId = PlaceIDs.home
             
+            // for testing
+//            newHome.lat = newHome.lat + 0.002
+//            newHome.lon = newHome.lon + 0.002
+
             saveHomePlace(newHome)
         } catch {
             print("Reverse geocoding error:", error)
@@ -145,7 +148,6 @@ struct SettingsView: View {
                 modelContext.insert(home)
                 homePlace = home
             }
-            
             try modelContext.save()
         } catch {
             print("Saving home place error:", error)
