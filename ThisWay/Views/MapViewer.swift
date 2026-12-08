@@ -84,7 +84,7 @@ struct MapViewer: View {
                         }
                         
                         // place location
-                        if !place.isEmptyPlace {
+                        if !place.isEmptyPlace && !place.isHomePlace {
                             Annotation("", coordinate: place.coordinates) {
                                 if place.showPopup {
                                     DestinationPopup(place: place)
