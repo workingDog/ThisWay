@@ -15,6 +15,8 @@ struct MapViewer: View {
     @Environment(RouteManager.self) var router
     @Environment(SearchManager.self) var searcher
     
+    @Query private var places: [PlaceModel]
+    
     let place: PlaceModel
     @Binding var path: [NavDestination]
     
@@ -27,16 +29,14 @@ struct MapViewer: View {
     @State private var isAdding: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
-    
     @State private var lastNavHeading: Double?
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
-    @State private var homePlace = PlaceModel(id: PlaceIDs.home)
-    
-    @Query private var places: [PlaceModel]
 
     @AppStorage("storedMapStyle") private var mapType = 0
     @AppStorage("showPOI") private var showPOI: Bool = false
+    
+    @State private var homePlace = PlaceModel(id: PlaceIDs.home)
 
     var mapStyle: MapStyle {
         switch(mapType) {
@@ -84,7 +84,7 @@ struct MapViewer: View {
                         }
                         
                         // place location
-                        if !place.isEmptyPlace && !place.isHomePlace {
+                        if !place.isEmptyPlace {
                             Annotation("", coordinate: place.coordinates) {
                                 if place.showPopup {
                                     DestinationPopup(place: place)
@@ -260,15 +260,15 @@ struct MapViewer: View {
                 homePlace = home
                 print("---> homePlace: \(homePlace.name) \(homePlace.lat) \(homePlace.lon)")
             } else {
-                print("---> NO homePlace")
+                print("---> NO home")
             }
-            print("---> place: \(place.name) \(place.lat) \(place.lon)")
             
-            // if the selected place is home
+//            places.forEach { place in
+//                print("---> place: \(place.name) \(place.lat) \(place.lon) \(place.isHomePlace) \(place.placeId)")
+//            }
+            
+            // if the selected place is home, show it
             if place.isHomePlace {
-                // change it to an emptyPlace, homePlace will be used instead
-                place.placeId = PlaceIDs.empty
-                // show it as homePlace
                 showHome = true
             }
             

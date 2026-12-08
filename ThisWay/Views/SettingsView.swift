@@ -115,10 +115,11 @@ struct SettingsView: View {
             
             let newHome = PlaceModel(item: place)
             newHome.placeId = PlaceIDs.home
+            newHome.isFavorite = true
 
             saveHomePlace(newHome)
         } catch {
-            print("Reverse geocoding error:", error)
+            print("Reverse geocoding error:", error) 
         }
     }
     
