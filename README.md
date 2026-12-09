@@ -12,9 +12,9 @@ This code experiment started with a simple idea: displaying an arrow and a walki
 
 Search for a place using the search field, then tap a result to display it on the map along with its walking, driving or cycling route.
 
-<img src="Pictures/symbols/heart.fill.svg" width="44">
+<img src="Pictures/symbols/heart.fill.png" width="44">
 
-You can also **speak your search** term by tapping the <img src="Pictures/symbols/heart.fill.svg" width="24"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
+You can also **speak your search** term by tapping the <img src="Pictures/symbols/heart.fill.png" width="24"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
 
 Tap the **green heart** to browse your favorite places and display one on the map. Tap the **clipboard** icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the **plus** button to add a new place.
 
