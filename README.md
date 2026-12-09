@@ -40,14 +40,15 @@ Tap the <img src="Pictures/symbols/house.fill.png" width="14"> icon on the map p
 
 Turn on the <img src="Pictures/symbols/speaker.wave.3.png" width="14"> to hear directions.
 
-Tap the destination <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off.
+Tap the destination <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off, the place will be removed from the **Favorites** list when favorite is off.
 
 While the map is showing, tap the <img src="Pictures/symbols/map.png" width="14"> icon, it turns into a <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> icon. This allow to drag the  place to a new location. Tap the toolbar <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> again to resume normal map interaction.
 
 Similarly, tap the <img src="Pictures/symbols/binoculars.png" width="14"> icon to explore the area around your destination using the map lookaround feature. 
 
-From the **bottom toolbar** , select the transport mode, **walking, driving or cycling**.
+From the **bottom toolbar** , select the transport mode, **walking, driving or cycling**, or no mode <img src="Pictures/symbols/location.circle.png" width="14">.
   
+
 
 <p float="left">
   <img src="Pictures/s1.png" width="200" height="400" />
