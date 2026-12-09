@@ -14,7 +14,7 @@ import Foundation
 final class SearchManager {
     
     var places: [PlaceModel] = []
-    var searchRange: Double = 100000.0  // m
+    var searchRange: Double = 20000.0  // m
     
     private let completer = MKLocalSearchCompleter()
     private var queryID: Int = 0
@@ -30,7 +30,7 @@ final class SearchManager {
     func retrieveSettings() {
         searchRange = UserDefaults.standard.double(forKey: "searchRange")
         if searchRange <= 0.0 {
-            searchRange = 100000.0
+            searchRange = 20000.0
         }
     }
     
