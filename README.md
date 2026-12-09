@@ -38,7 +38,7 @@ Note that places found through searches, as well as selected destinations, will 
 
 Tap the <img src="Pictures/symbols/house.fill.png" width="14"> icon on the map panel to view the route back home.
 
-Turn on the <img src="Pictures/symbols/speaker.png" width="14"> to hear directions.
+Turn on the <img src="Pictures/symbols/speaker.wave.3.png" width="14"> to hear directions.
 
 Tap the destination <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off.
 
