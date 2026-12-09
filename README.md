@@ -13,32 +13,38 @@ This code experiment started with a simple idea: displaying an arrow and a walki
 Search for a place using the search field, then tap a result to display it on the map along with its walking, driving or cycling route.
 
 <img src="Pictures/symbols/microphone.png" width="24">
-You can also **speak your search** term by tapping the 
-<img src="Pictures/symbols/microphone.png" width="16"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
+
+You can also **speak your search** term by tapping the <img src="Pictures/symbols/microphone.png" width="14"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
 
 <img src="Pictures/symbols/heart.fill.png" width="24">
 
-Tap the <img src="Pictures/symbols/heart.fill.png" width="16"> to browse your favorite places and display one on the map. Tap the <img src="Pictures/symbols/heart.text.clipboard.png" width="16"> icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the <img src="Pictures/symbols/plus.png" width="16"> button to add a new place.
+Tap the <img src="Pictures/symbols/heart.fill.png" width="14"> to browse your favorite places and display one on the map. Tap the <img src="Pictures/symbols/heart.text.clipboard.png" width="14"> icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the <img src="Pictures/symbols/plus.png" width="14"> button to add a new place.
 
 <img src="Pictures/symbols/map.png" width="24">
 
-To view the map without a selected destination, tap the <img src="Pictures/symbols/map.png" width="16"> icon. While the map is displayed, tap the <img src="Pictures/symbols/map.png" width="16"> icon again to switch to a <img src="Pictures/symbols/mappin.and.ellips.png" width="16"> icon. This allows you to add a new place at your desired location.
+To view the map without a selected destination, tap the <img src="Pictures/symbols/map.png" width="14"> icon. While the map is displayed, tap the <img src="Pictures/symbols/map.png" width="14"> icon again to switch to a <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> icon. This allows you to add a new place at your desired location.
 
-Tap the toolbar **mappin** icon again to resume normal map interaction. Once a place has been added (only one place can be added at a time), the **mappin** icon also serves as the dragging function for repositioning that place.
+<img src="Pictures/symbols/mappin.and.ellips.png" width="24">
 
-Open Settings using the **gear** icon to adjust various options, including the search radius.
+Tap the toolbar <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> icon again to resume normal map interaction. Once a place has been added (only one place can be added at a time), the <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> icon also serves as the dragging function for repositioning that place.
+
+<img src="Pictures/symbols/gear.png" width="24">
+
+Open Settings using the <img src="Pictures/symbols/gear.png" width="14"> icon to adjust various options, including the search radius.
 
 Note that places found through searches, as well as selected destinations, will be ignored and not displayed on the map if they are beyond the configured search radius.
 
-Tap the **home** icon on the map panel to view the route back home.
+<img src="Pictures/symbols/house.fill.png" width="24">
 
-Turn on the **speaker** to hear directions.
+Tap the <img src="Pictures/symbols/house.fill.png" width="14"> icon on the map panel to view the route back home.
 
-Tap the destination **mappin** to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off.
+Turn on the <img src="Pictures/symbols/speaker.png" width="14"> to hear directions.
 
-While the map is showing, tap the **map** icon, it turns into a **mappin** icon. This allow to drag the  place to a new location. Tap the toolbar **mappin** again to resume normal map interaction.
+Tap the destination <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> to popup a dialogue. Then tap on the green **heart** to turn this location favorite on/off.
 
-Similarly, tap the **binoculars** icon to explore the area around your destination using the map lookaround feature. 
+While the map is showing, tap the <img src="Pictures/symbols/map.png" width="14"> icon, it turns into a <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> icon. This allow to drag the  place to a new location. Tap the toolbar <img src="Pictures/symbols/mappin.and.ellips.png" width="14"> again to resume normal map interaction.
+
+Similarly, tap the <img src="Pictures/symbols/binoculars.png" width="14"> icon to explore the area around your destination using the map lookaround feature. 
 
 From the **bottom toolbar** , select the transport mode, **walking, driving or cycling**.
   
