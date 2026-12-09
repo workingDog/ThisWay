@@ -14,7 +14,7 @@ Search for a place using the search field, then tap a result to display it on th
 
 <img src="Pictures/symbols/heart.fill.png" width="24">
 
-You can also **speak your search** term by tapping the <img src="Pictures/symbols/heart.fill.png width="20"> width="24"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
+You can also **speak your search** term by tapping the <img src="Pictures/symbols/heart.fill.png width="16"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
 
 Tap the **green heart** to browse your favorite places and display one on the map. Tap the **clipboard** icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the **plus** button to add a new place.
 
