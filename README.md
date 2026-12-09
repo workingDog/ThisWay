@@ -12,14 +12,18 @@ This code experiment started with a simple idea: displaying an arrow and a walki
 
 Search for a place using the search field, then tap a result to display it on the map along with its walking, driving or cycling route.
 
-<img src="Pictures/symbols/heart.fill.png" width="24">
+<img src="Pictures/symbols/microphone.png" width="24">
 
 You can also **speak your search** term by tapping the 
-<img src="Pictures/symbols/heart.fill.png" width="16"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
+<img src="Pictures/symbols/microphone.png" width="16"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
 
-Tap the **green heart** to browse your favorite places and display one on the map. Tap the **clipboard** icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the **plus** button to add a new place.
+<img src="Pictures/symbols/heart.fill.png" width="24">
 
-To view the map without a selected destination, tap the **map** icon. While the map is displayed, tap the **map** icon again to switch to a **mappin** icon. This allows you to add a new place at your desired location.
+Tap the <img src="Pictures/symbols/heart.fill.png" width="16"> to browse your favorite places and display one on the map. Tap the <img src="Pictures/symbols/heart.text.clipboard.png" width="16"> icon to add a new favorite place using “latitude,longitude” coordinates from the clipboard. Tap the <img src="Pictures/symbols/plus.png" width="16"> button to add a new place.
+
+<img src="Pictures/symbols/map.png" width="24">
+
+To view the map without a selected destination, tap the <img src="Pictures/symbols/map.png" width="16"> icon. While the map is displayed, tap the <img src="Pictures/symbols/map.png" width="16"> icon again to switch to a <img src="Pictures/symbols/mappin.and.ellips.png" width="16"> icon. This allows you to add a new place at your desired location.
 
 Tap the toolbar **mappin** icon again to resume normal map interaction. Once a place has been added (only one place can be added at a time), the **mappin** icon also serves as the dragging function for repositioning that place.
 
