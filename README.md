@@ -8,7 +8,7 @@ This code experiment started with a simple idea: displaying an arrow and a walki
 ### Work in progress
 
 
-## How to use it
+## How to use
 
 Search for a place using the search field, then tap a result to display it on the map along with its walking, driving or cycling route.
 
@@ -36,7 +36,7 @@ Note that places found through searches, as well as selected destinations, will 
 
 <img src="Pictures/symbols/house.fill.png" width="24">
 
-Tap the <img src="Pictures/symbols/house.fill.png" width="14"> icon on the map panel to view the route back home.
+Tap the <img src="Pictures/symbols/house.fill.png" width="14"> icon on the map panel to view the route back home. This home location can be set in the **Settings** and will appear in the **Favorites** list. **Home** is simply a place you want to come back to, from your current location.
 
 Turn on the <img src="Pictures/symbols/speaker.wave.3.png" width="14"> to hear directions.
 
