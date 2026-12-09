@@ -13,7 +13,6 @@ This code experiment started with a simple idea: displaying an arrow and a walki
 Search for a place using the search field, then tap a result to display it on the map along with its walking, driving or cycling route.
 
 <img src="Pictures/symbols/microphone.png" width="24">
-
 You can also **speak your search** term by tapping the 
 <img src="Pictures/symbols/microphone.png" width="16"> icon, then tapping it again when you have finished speaking. (Available only on real iOS devices.)
 
