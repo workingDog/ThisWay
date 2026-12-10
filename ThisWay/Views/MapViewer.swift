@@ -218,9 +218,6 @@ struct MapViewer: View {
             ToolbarItem(placement: .automatic) {
                 Button {
                     showHome.toggle()
-                    if !showHome {
-                        router.transportMode = .none
-                    }
                     doRoutePlanning()
                 } label: {
                     Image(systemName: showHome ? "house.fill" : "house.slash.fill")
@@ -252,7 +249,7 @@ struct MapViewer: View {
         }
         .task {
             if let currentLoc = router.location() {
-                print("---> current: \(currentLoc.coordinate.latitude) \(currentLoc.coordinate.longitude)")
+                print("---> current location: \(currentLoc.coordinate.latitude) \(currentLoc.coordinate.longitude)")
             }
             
             if let home = places.first(where: { $0.isHomePlace }) {

@@ -2,7 +2,7 @@
 
 A simple map app that helps you find your way with a large arrow pointing towards your chosen destination, along with quick place searches.
 
-This code experiment started with a simple idea: displaying an arrow and a walking route on a map. It has since evolved to include favorites, walking, driving and cycling modes, with more features to come.
+This **code experiment** started with a simple idea: displaying an arrow and a walking route on a map. It has since evolved to include favorites, walking, driving and cycling modes, with more features to come.
 
 
 ### Work in progress
