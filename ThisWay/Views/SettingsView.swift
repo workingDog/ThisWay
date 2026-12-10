@@ -134,11 +134,13 @@ struct SettingsView: View {
 
             if let existing = try modelContext.fetch(descriptor).first {
                 existing.name = home.name
+                existing.note = home.note
                 existing.fullAddress = home.fullAddress
                 existing.shortAddress = home.shortAddress
                 existing.phone = home.phone
                 existing.lat = home.lat
                 existing.lon = home.lon
+                existing.itemId = home.itemId
                 existing.isFavorite = home.isFavorite
                 homePlace = existing
             } else {
