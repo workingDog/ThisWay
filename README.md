@@ -60,6 +60,11 @@ From the **bottom toolbar** , select the transport mode, **walking, driving or c
 </p>
 
 
+### Dependencies
+
+-   [SwiftyH3](https://github.com/pawelmajcher/SwiftyH3) "The Swifty way to use [Uber's H3 geospatial indexing system](https://h3geo.org/)" 
+
+
 ### Requirements
 
 For Mac, iPad and iPhone, iOS-27+

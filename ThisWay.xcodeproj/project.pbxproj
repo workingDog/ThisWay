@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C73936E230CA9194008EFFDE /* SwiftyH3 in Frameworks */ = {isa = PBXBuildFile; productRef = C73936E130CA9194008EFFDE /* SwiftyH3 */; };
 		C794DF122F37445300ED1AB6 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = C794DF112F37445300ED1AB6 /* README.md */; };
 /* End PBXBuildFile section */
 
@@ -59,6 +60,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C73936E230CA9194008EFFDE /* SwiftyH3 in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -113,6 +115,7 @@
 			);
 			name = ThisWay;
 			packageProductDependencies = (
+				C73936E130CA9194008EFFDE /* SwiftyH3 */,
 			);
 			productName = Directus;
 			productReference = C71E4A9C2F358562000B6C0F /* ThisWay.app */;
@@ -144,6 +147,7 @@
 			mainGroup = C71E4A932F358562000B6C0F;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				C73936E030CA9194008EFFDE /* XCRemoteSwiftPackageReference "SwiftyH3" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C71E4A9D2F358562000B6C0F /* Products */;
@@ -442,6 +446,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C73936E030CA9194008EFFDE /* XCRemoteSwiftPackageReference "SwiftyH3" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pawelmajcher/SwiftyH3";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C73936E130CA9194008EFFDE /* SwiftyH3 */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C73936E030CA9194008EFFDE /* XCRemoteSwiftPackageReference "SwiftyH3" */;
+			productName = SwiftyH3;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C71E4A942F358562000B6C0F /* Project object */;
 }

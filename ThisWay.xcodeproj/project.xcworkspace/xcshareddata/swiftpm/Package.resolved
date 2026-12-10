@@ -1,0 +1,15 @@
+{
+  "originHash" : "71379f035cc10a56c03f67db603f9e52c0ce7e50871b2fb3853eb0521accf6d3",
+  "pins" : [
+    {
+      "identity" : "swiftyh3",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/pawelmajcher/SwiftyH3",
+      "state" : {
+        "revision" : "d5091720769598f3747f0b86c597f3ff73c18e65",
+        "version" : "0.6.0"
+      }
+    }
+  ],
+  "version" : 3
+}

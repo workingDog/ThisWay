@@ -8,6 +8,7 @@ import SwiftUI
 import SwiftData
 import MapKit
 import CoreLocation
+import SwiftyH3
 
 
 enum MapState {
@@ -38,6 +39,7 @@ struct MapViewer: View {
     @State private var lastNavHeading: Double?
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
+    @State private var cells: [H3Cell] = []
     
     @State private var homePlace = PlaceModel(id: PlaceIDs.home)
     
@@ -122,6 +124,21 @@ struct MapViewer: View {
                             }
                         }
                         
+                        // show the hex grid
+                        if showLayer {
+                            ForEach(cells) { cell in
+                                if let boundary = try? cell.boundary {
+                                    MapPolygon(MKPolygon(boundary))
+                                        .foregroundStyle(.blue.opacity(0.1))
+                                        .stroke(Color.blue, lineWidth: 1)
+                                }
+                            }
+                        }
+                        
+                    }
+                    .onMapCameraChange(frequency: .onEnd) { context in
+                        let resolution = HexGrid.resolution(for: context.region)
+                        cells = (try? HexGrid.cellsCovering(context.region, at: resolution)) ?? []
                     }
                     // dismiss the popup
                     .simultaneousGesture(TapGesture().onEnded {
