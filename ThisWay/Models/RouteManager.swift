@@ -10,21 +10,26 @@ import CoreLocation
 import MapKit
 
 
+enum TransportMode: UInt {
+    case walking = 0
+    case driving = 1
+    case cycling = 2
+    case none = 3
+}
+
 @Observable
 final class RouteManager {
     
-    var showPulsingMarker = true
+    var transportMode: TransportMode = .walking
     
+    var showPulsingMarker = true
     // service for user location
     let locator = LocationService()
     // target location
     var tgtLocation: CLLocation?
-    
     var route = MKRoute()
     var routeBearing: CLLocationDegrees = .zero
     var remainingDistance: Double = 0.0
-    
-    var transportMode: UInt = MKDirectionsTransportType.walking.rawValue
     
     init() { }
     
@@ -64,10 +69,10 @@ final class RouteManager {
     }
     
     func getRoute() {
-        // any means no path
-        if transportMode == MKDirectionsTransportType.any.rawValue { return }
+        // none means no path
+        if transportMode == TransportMode.none { return }
         
-        if let userLoc = locator.location, let tgtLoc = tgtLocation {
+        if let _ = locator.location, let tgtLoc = tgtLocation {
             
             let source = MKMapItem.forCurrentLocation() // more precise
             let destination = MKMapItem(location: tgtLoc, address: nil)
@@ -75,7 +80,12 @@ final class RouteManager {
             let request = MKDirections.Request()
             request.source = source
             request.destination = destination
-            request.transportType = MKDirectionsTransportType(rawValue: transportMode)
+            request.transportType = switch transportMode {
+                case .walking: .walking
+                case .driving: .automobile
+                case .cycling: .cycling
+                default: .any
+            }
             request.requestsAlternateRoutes = false
             
             let directions = MKDirections(request: request)
@@ -196,11 +206,10 @@ final class RouteManager {
     
     func modeIcon() -> Image {
         switch transportMode {
-            case MKDirectionsTransportType.any.rawValue: Image(systemName: "location")
-            case MKDirectionsTransportType.walking.rawValue: Image(systemName: "figure.walk")
-            case MKDirectionsTransportType.automobile.rawValue: Image(systemName: "car")
-            case MKDirectionsTransportType.cycling.rawValue: Image(systemName: "bicycle")
-            default: Image(systemName: "location")
+            case .walking: Image(systemName: "figure.walk")
+            case .driving: Image(systemName: "car")
+            case .cycling: Image(systemName: "bicycle")
+            case .none: Image(systemName: "location")
         }
     }
     

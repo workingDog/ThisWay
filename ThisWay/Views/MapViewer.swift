@@ -10,34 +10,39 @@ import MapKit
 import CoreLocation
 
 
+enum MapState {
+    case normal
+    case dragging
+    case adding
+}
+
 struct MapViewer: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(RouteManager.self) var router
     @Environment(SearchManager.self) var searcher
     
-    @Query private var places: [PlaceModel]
-    
     let place: PlaceModel
     @Binding var path: [NavDestination]
+    
+    @Query private var places: [PlaceModel]
     
     @State private var voiceNavi = VoiceNavigator()
     @State private var looker = LookAroundSupport()
     
+    @State private var mapState: MapState = .normal
     @State private var speechOn: Bool = false
     @State private var showHome: Bool = false
-    @State private var isDragging: Bool = false
-    @State private var isAdding: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var lastNavHeading: Double?
     @State private var lastCameraLocation: CLLocation?
     @State private var lastVoiceTriggerLocation: CLLocation?
-
+    
+    @State private var homePlace = PlaceModel(id: PlaceIDs.home)
+    
     @AppStorage("storedMapStyle") private var mapType = 0
     @AppStorage("showPOI") private var showPOI: Bool = false
     
-    @State private var homePlace = PlaceModel(id: PlaceIDs.home)
-
     var mapStyle: MapStyle {
         switch(mapType) {
             case 0: .standard(elevation: .automatic, pointsOfInterest: showPOI ? .all : .excludingAll)
@@ -65,14 +70,14 @@ struct MapViewer: View {
                 }
                 
                 MapReader { reader in
-                    // disable the map interactions when dragging a place
-                    Map(position: $cameraPosition, interactionModes: isDragging ? [] : .all) {
+                    // disable the map interactions when dragging or adding a place
+                    Map(position: $cameraPosition, interactionModes: mapState == .normal ? .all : []) {
                         
                         // the path from user to the place
                         MapPolyline(router.route.polyline)
                             .stroke(Color.blue, style: StrokeStyle(
                                 lineWidth: 5, lineCap: .round,
-                                dash: router.transportMode == MKDirectionsTransportType.walking.rawValue ? [1, 10] : [])
+                                dash: router.transportMode == .walking ? [1, 10] : [])
                             )
                             .mapOverlayLevel(level: .aboveLabels)
                         
@@ -115,7 +120,7 @@ struct MapViewer: View {
                                     .font(.title)
                             }
                         }
-
+                        
                     }
                     // dismiss the popup
                     .simultaneousGesture(TapGesture().onEnded {
@@ -124,7 +129,8 @@ struct MapViewer: View {
                     // add a new place
                     .simultaneousGesture(SpatialTapGesture()
                         .onEnded { event in
-                            if let location = reader.convert(event.location, from: .local), isAdding {
+                            if let location = reader.convert(event.location, from: .local),
+                               mapState == .adding {
                                 place.lat = location.latitude
                                 place.lon = location.longitude
                                 // change the placeId, not empty anymore
@@ -132,9 +138,9 @@ struct MapViewer: View {
                                 doRoutePlanning()
                             }
                         })
-                    // drag the place 
+                    // drag the place
                     .simultaneousGesture(
-                        isDragging
+                        mapState == .dragging
                         ? DragGesture()
                             .onChanged { drag in
                                 guard !place.isEmptyPlace,
@@ -167,17 +173,10 @@ struct MapViewer: View {
             }
             ToolbarItem(placement: .bottomBar) {
                 Picker("", selection: $router.transportMode) {
-                    Image(systemName: "location")
-                        .tag(MKDirectionsTransportType.any.rawValue)
-                    
-                    Image(systemName: "figure.walk")
-                        .tag(MKDirectionsTransportType.walking.rawValue)
-                    
-                    Image(systemName: "car")
-                        .tag(MKDirectionsTransportType.automobile.rawValue)
-                    
-                    Image(systemName: "bicycle")
-                        .tag(MKDirectionsTransportType.cycling.rawValue)
+                    Image(systemName: "location") .tag(TransportMode.none)
+                    Image(systemName: "figure.walk").tag(TransportMode.walking)
+                    Image(systemName: "car").tag(TransportMode.driving)
+                    Image(systemName: "bicycle").tag(TransportMode.cycling)
                 }
                 .pickerStyle(.segmented)
                 .frame(width: 240)
@@ -185,16 +184,16 @@ struct MapViewer: View {
             ToolbarItem(placement: .automatic) {
                 if place.isEmptyPlace {
                     Button {
-                        isAdding.toggle()
+                        mapState = mapState == .adding ? .normal : .adding
                     } label: {
-                        Image(systemName: isAdding ? "mappin.and.ellipse" : "map")
-                    }.tint(isAdding ? .red : .primary)
+                        Image(systemName: mapState == .adding ? "mappin.and.ellipse" : "map")
+                    }.tint(mapState == .adding ? .red : .primary)
                 } else {
                     Button {
-                        isDragging.toggle()
+                        mapState = mapState == .dragging ? .normal : .dragging
                     } label: {
-                        Image(systemName: isDragging ? "mappin.and.ellipse" : "map")
-                    }.tint(isDragging ? .red : .primary)
+                        Image(systemName: mapState == .dragging ? "mappin.and.ellipse" : "map")
+                    }.tint(mapState == .dragging ? .red : .primary)
                 }
             }
             ToolbarItem(placement: .automatic) {
@@ -220,7 +219,7 @@ struct MapViewer: View {
                 Button {
                     showHome.toggle()
                     if !showHome {
-                        router.transportMode = MKDirectionsTransportType.any.rawValue
+                        router.transportMode = .none
                     }
                     doRoutePlanning()
                 } label: {
@@ -255,17 +254,13 @@ struct MapViewer: View {
             if let currentLoc = router.location() {
                 print("---> current: \(currentLoc.coordinate.latitude) \(currentLoc.coordinate.longitude)")
             }
-
+            
             if let home = places.first(where: { $0.isHomePlace }) {
                 homePlace = home
                 print("---> homePlace: \(homePlace.name) \(homePlace.lat) \(homePlace.lon)")
             } else {
                 print("---> NO home")
             }
-            
-//            places.forEach { place in
-//                print("---> place: \(place.name) \(place.lat) \(place.lon) \(place.isHomePlace) \(place.placeId)")
-//            }
             
             // if the selected place is home, show it
             if place.isHomePlace {
