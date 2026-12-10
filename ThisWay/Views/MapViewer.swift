@@ -217,7 +217,7 @@ struct MapViewer: View {
                 Button {
                     showLayer.toggle()
                 } label: {
-                    Image(systemName: "spatial.capture.on.hexagon")
+                    Image(systemName: "square.3.layers.3d.top.filled")
                 }
             }
         }
