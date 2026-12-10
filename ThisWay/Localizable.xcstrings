@@ -100,10 +100,13 @@
     "Latitude" : {
 
     },
-    "Latitude: −90 to 90. Longitude: −180 to 180." : {
+    "Latitude: −90 to 90  " : {
 
     },
     "Longitude" : {
+
+    },
+    "Longitude: −180 to 180" : {
 
     },
     "Map types" : {

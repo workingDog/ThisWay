@@ -51,10 +51,17 @@ struct EditPlaceView: View {
                         Section {
                             TextField("Latitude", text: $latitude)
                                 .keyboardType(.numbersAndPunctuation)
+                                .foregroundStyle(isValidLat ? .primary : Color.red)
                             TextField("Longitude", text: $longitude)
                                 .keyboardType(.numbersAndPunctuation)
+                                .foregroundStyle(isValidLon ? .primary : Color.red)
                         } header: {
-                            Text("Latitude: −90 to 90. Longitude: −180 to 180.").foregroundStyle(Color.accentColor)
+                            HStack {
+                                Text("Latitude: −90 to 90  ")
+                                    .foregroundStyle(isValidLat ? Color.accentColor : Color.red)
+                                Text("Longitude: −180 to 180")
+                                    .foregroundStyle(isValidLon ? Color.accentColor : Color.red)
+                            }
                         }
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Name")
@@ -158,23 +165,23 @@ struct EditPlaceView: View {
         }
     }
 
-    func isValidCoordinate1(lat: Double, lon: Double) -> Bool {
-        lat.isFinite &&
-        lon.isFinite &&
-        (-90...90).contains(lat) &&
-        (-180...180).contains(lon)
-    }
-    
     private var isValidCoordinate: Bool {
-        guard let lat = Double(latitude), let lon = Double(longitude) else {
+        return isValidLat && isValidLon
+    }
+
+    private var isValidLat: Bool {
+        guard let lat = Double(latitude) else {
             return false
         }
-
-        return lat.isFinite &&
-               lon.isFinite &&
-               (-90...90).contains(lat) &&
-               (-180...180).contains(lon)
+        return lat.isFinite && (-90...90).contains(lat)
     }
-
+    
+    private var isValidLon: Bool {
+        guard let lon = Double(longitude) else {
+            return false
+        }
+        return lon.isFinite && (-180...180).contains(lon)
+    }
+    
 }
 
