@@ -24,6 +24,8 @@ struct SettingsView: View {
     @State private var homePlace: PlaceModel?
     
     var body: some View {
+        @Bindable var router = router
+        
         let rangeInKilometers = Measurement(value: searcher.searchRange, unit: UnitLength.meters)
             .converted(to: .kilometers)
         
@@ -47,7 +49,15 @@ struct SettingsView: View {
                     HStack {
                         Toggle("Points of Interest", isOn: $showPOI).bold()
                             .toggleStyle(.automatic)
-                            .frame(width: 300, height: 44)
+                            .frame(width: 250, height: 44)
+                        Spacer()
+                    }
+                    
+                    HStack {
+                        PulsingMarker().frame(width: 30, height: 30).padding(.horizontal, 15)
+                        Toggle("Pulsating", isOn: $router.showPulsingMarker).bold()
+                            .toggleStyle(.automatic)
+                            .frame(width: 200, height: 44)
                         Spacer()
                     }
                     

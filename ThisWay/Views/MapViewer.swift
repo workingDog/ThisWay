@@ -32,6 +32,7 @@ struct MapViewer: View {
     @State private var mapState: MapState = .normal
     @State private var speechOn: Bool = false
     @State private var showHome: Bool = false
+    @State private var showLayer: Bool = false
     
     @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var lastNavHeading: Double?
@@ -204,23 +205,19 @@ struct MapViewer: View {
                 }
                 .tint(speechOn ? .accentColor : .primary)
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    router.showPulsingMarker.toggle()
-                } label: {
-                    Image(systemName: router.showPulsingMarker
-                          ? "dot.radiowaves.left.and.right"
-                          : "location.circle")
-                }
-                .buttonStyle(.plain)
-                .frame(width: 30, height: 25)
-            }
             ToolbarItem(placement: .automatic) {
                 Button {
                     showHome.toggle()
                     doRoutePlanning()
                 } label: {
                     Image(systemName: showHome ? "house.fill" : "house.slash.fill")
+                }
+            }
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    showLayer.toggle()
+                } label: {
+                    Image(systemName: "spatial.capture.on.hexagon")
                 }
             }
         }

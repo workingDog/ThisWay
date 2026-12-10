@@ -11,7 +11,6 @@ import MapKit
 
 
 enum NavDestination: Hashable {
-    case places // not used yet
     case favorites
     case map(place: PlaceModel)
     case settings
@@ -63,7 +62,6 @@ struct ContentView: View {
                     switch destination {
                         case .map(let place): MapViewer(place: place, path: $path)
                         case .favorites: FavoritesView(path: $path)
-                        case .places: Text("places")  // not used yet
                         case .settings: SettingsView()
                     }
                 }
