@@ -14,6 +14,7 @@ struct PlaceRow: View {
     @State private var showEdit = false
 
     let place: PlaceModel
+    let editingMode: EditingMode
     let onSelect: () -> Void
     
     var comment: String {
@@ -58,7 +59,7 @@ struct PlaceRow: View {
                 }
         }
         .fullScreenCover(isPresented: $showEdit) {
-            EditPlaceView(place: place, isAdding: false)
+            EditPlaceView(place: place, editingMode: editingMode)
         }
     }
 }

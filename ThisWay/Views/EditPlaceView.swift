@@ -8,12 +8,18 @@ import SwiftUI
 import SwiftData
 
 
+enum EditingMode: UInt {
+    case isAdding = 0
+    case isEditing = 1
+    case isChanging = 2
+}
+
 struct EditPlaceView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     
     @Bindable var place: PlaceModel
-    let isAdding: Bool
+    let editingMode: EditingMode
     
     var body: some View {
         NavigationStack {
@@ -22,7 +28,7 @@ struct EditPlaceView: View {
                 
                 VStack {
                     
-                    if isAdding {
+                    if editingMode == .isAdding {
                         HStack {
                             Spacer()
                             Button("Save") {
@@ -80,18 +86,20 @@ struct EditPlaceView: View {
                             TextField("Enter note", text: $place.note, axis: .vertical)
                                 .lineLimit(4...6)
                         }
-                        VStack(alignment: .leading, spacing: 6) {
-                            HStack {
-                                Text("Favorite").font(.subheadline).foregroundStyle(Color.accentColor)
-                                Toggle("", isOn: $place.isFavorite).frame(width: 100)
-                                Spacer()
+                        if editingMode == .isChanging {
+                            VStack(alignment: .leading, spacing: 6) {
+                                HStack {
+                                    Text("Favorite").font(.subheadline).foregroundStyle(Color.accentColor)
+                                    Toggle("", isOn: $place.isFavorite).frame(width: 100)
+                                    Spacer()
+                                }
                             }
                         }
                     }
                     .padding(5)
-                    .navigationTitle(isAdding ? "Add place" : "Edit place")
+                    .navigationTitle(editingMode == .isAdding ? "Add place" : "Edit place")
                     .toolbar {
-                        if !isAdding {
+                        if editingMode != .isAdding {
                             ToolbarItem(placement: .confirmationAction) {
                                 Button("Done") {
                                     dismiss()
@@ -101,18 +109,43 @@ struct EditPlaceView: View {
                     }
                 }
             }
+            .onChange(of: place.isFavorite) {
+                if place.isFavorite {
+                    savePlace()
+                } else {
+                    removePlace()
+                }
+            }
         }
     }
     
     private func savePlace() {
         do {
-            modelContext.insert(place)
+            if place.isFavorite {
+                let id = place.placeId
+                var descriptor = FetchDescriptor<PlaceModel>(
+                    predicate: #Predicate { $0.placeId == id }
+                )
+                descriptor.fetchLimit = 1
+                if try modelContext.fetch(descriptor).isEmpty {
+                    modelContext.insert(place)
+                }
+            }
             try modelContext.save()
         } catch {
             print(error)
         }
     }
     
+    private func removePlace() {
+            modelContext.delete(place)
+        do {
+            try modelContext.save()
+        } catch {
+            print("Failed to delete place: \(error)")
+        }
+    }
+
     func isValidCoordinate(lat: Double, lon: Double) -> Bool {
         lat.isFinite &&
         lon.isFinite &&

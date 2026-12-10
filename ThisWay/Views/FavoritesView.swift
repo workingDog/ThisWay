@@ -17,7 +17,7 @@ struct FavoritesView: View {
     @Binding var path: [NavDestination]
     
     @State private var addPlace: Bool = false
-    
+
     @Query private var places: [PlaceModel]
     
     var body: some View {
@@ -26,7 +26,7 @@ struct FavoritesView: View {
             
             List {
                 ForEach(places) { place in
-                    PlaceRow(place: place) {
+                    PlaceRow(place: place, editingMode: .isEditing) {
                         path.append(.map(place: place))
                     }
                     .listRowInsets(EdgeInsets(top: 2.5, leading: 5, bottom: 2.5, trailing: 5))
@@ -63,7 +63,7 @@ struct FavoritesView: View {
         }
         .fullScreenCover(isPresented: $addPlace) {
             let place = PlaceModel(id: UUID())
-            EditPlaceView(place: place, isAdding: true)
+            EditPlaceView(place: place, editingMode: .isAdding)
         }
     }
     
