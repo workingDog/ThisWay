@@ -38,7 +38,7 @@ struct ContentView: View {
                     if router.location() != nil {
                         List(searcher.places) { place in
                             if router.crowDistanceDouble(place: place) <= searcher.searchRange {
-                                PlaceRow(place: place, editingMode: .isChanging) {
+                                PlaceRow(place: place, editingMode: .allowFavorite) {
                                     path.append(.map(place: place))
                                 }
                                 .background {

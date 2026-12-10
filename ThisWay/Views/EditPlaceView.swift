@@ -11,7 +11,7 @@ import SwiftData
 enum EditingMode: UInt {
     case isAdding = 0
     case isEditing = 1
-    case isChanging = 2
+    case allowFavorite = 2
 }
 
 struct EditPlaceView: View {
@@ -20,6 +20,9 @@ struct EditPlaceView: View {
     
     @Bindable var place: PlaceModel
     let editingMode: EditingMode
+    
+    @State private var latitude = ""
+    @State private var longitude = ""
     
     var body: some View {
         NavigationStack {
@@ -35,7 +38,7 @@ struct EditPlaceView: View {
                                 savePlace()
                                 dismiss()
                             }
-                            .disabled(!isValidCoordinate(lat: place.lat, lon: place.lon))
+                            .disabled(!isValidCoordinate)
                             
                             Button("Cancel") {
                                 dismiss()
@@ -46,11 +49,10 @@ struct EditPlaceView: View {
                     
                     Form {
                         Section {
-                            TextField("Latitude", value: $place.lat, format: .number)
-                                .keyboardType(.decimalPad)
-                            
-                            TextField("Longitude", value: $place.lon, format: .number)
-                                .keyboardType(.decimalPad)
+                            TextField("Latitude", text: $latitude)
+                                .keyboardType(.numbersAndPunctuation)
+                            TextField("Longitude", text: $longitude)
+                                .keyboardType(.numbersAndPunctuation)
                         } header: {
                             Text("Latitude: −90 to 90. Longitude: −180 to 180.").foregroundStyle(Color.accentColor)
                         }
@@ -86,7 +88,7 @@ struct EditPlaceView: View {
                             TextField("Enter note", text: $place.note, axis: .vertical)
                                 .lineLimit(4...6)
                         }
-                        if editingMode == .isChanging {
+                        if editingMode == .allowFavorite {
                             VStack(alignment: .leading, spacing: 6) {
                                 HStack {
                                     Text("Favorite").font(.subheadline).foregroundStyle(Color.accentColor)
@@ -102,12 +104,22 @@ struct EditPlaceView: View {
                         if editingMode != .isAdding {
                             ToolbarItem(placement: .confirmationAction) {
                                 Button("Done") {
+                                    if isValidCoordinate,
+                                       let lat = Double(latitude),
+                                       let lon = Double(longitude) {
+                                        place.lat = lat
+                                        place.lon = lon
+                                    }
                                     dismiss()
                                 }
                             }
                         }
                     }
                 }
+            }
+            .onAppear {
+                latitude = String(place.lat)
+                longitude = String(place.lon)
             }
             .onChange(of: place.isFavorite) {
                 if place.isFavorite {
@@ -146,11 +158,22 @@ struct EditPlaceView: View {
         }
     }
 
-    func isValidCoordinate(lat: Double, lon: Double) -> Bool {
+    func isValidCoordinate1(lat: Double, lon: Double) -> Bool {
         lat.isFinite &&
         lon.isFinite &&
         (-90...90).contains(lat) &&
         (-180...180).contains(lon)
+    }
+    
+    private var isValidCoordinate: Bool {
+        guard let lat = Double(latitude), let lon = Double(longitude) else {
+            return false
+        }
+
+        return lat.isFinite &&
+               lon.isFinite &&
+               (-90...90).contains(lat) &&
+               (-180...180).contains(lon)
     }
 
 }
