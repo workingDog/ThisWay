@@ -47,17 +47,6 @@ final class PlaceModel {
         self.fullAddress = fullAddress
         self.shortAddress = shortAddress
         self.phone = phone
-        self.placeId = placeid
-        self.name = name
-        self.note = note
-        self.fullAddress = fullAddress
-        self.shortAddress = shortAddress
-        self.phone = phone
-        self.lat = lat
-        self.lon = lon
-        self.itemId = itemId
-        self.isFavorite = isFavorite
-        self.createdAt = .now
         self.lat = lat
         self.lon = lon
         self.itemId = itemId
@@ -88,7 +77,7 @@ final class PlaceModel {
         self.phone = "no phone"
         self.lat = 0.0
         self.lon = 0.0
-        self.itemId = "-1"
+        self.itemId = nil
         self.isFavorite = false
         self.createdAt = .now
     }
@@ -119,19 +108,3 @@ enum PlaceIDs {
         uuidString: "11111111-1111-1111-1111-111111111111"
     )!
 }
-
-
-/*
- 
- // Save
- place.itemId = mapItem.identifier?.rawValue
- 
- // Retrieve later
- if let rawValue = place.itemId,
- let identifier = MKMapItem.Identifier(rawValue: rawValue) {
- let request = MKMapItemRequest(mapItemIdentifier: identifier)
- let item = try? await request.mapItem
- }
- 
- 
- */
