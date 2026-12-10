@@ -80,6 +80,13 @@ struct EditPlaceView: View {
                             TextField("Enter note", text: $place.note, axis: .vertical)
                                 .lineLimit(4...6)
                         }
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text("Favorite").font(.subheadline).foregroundStyle(Color.accentColor)
+                                Toggle("", isOn: $place.isFavorite).frame(width: 100)
+                                Spacer()
+                            }
+                        }
                     }
                     .padding(5)
                     .navigationTitle(isAdding ? "Add place" : "Edit place")
